@@ -1,0 +1,76 @@
+/* Graystone redesign pass (2026-12-13): the app in the site's form.
+   Loaded last. Layout and type only: no rule here changes what a view
+   computes or which controls it offers. */
+
+/* masthead: the site's name style, and its accent subtitle */
+.brand__name{font-family:var(--mono);font-weight:600;font-size:1.02rem;letter-spacing:-.01em}
+.brand__desc{font-family:var(--mono);text-transform:none;letter-spacing:0;font-size:.75rem;color:var(--accent)}
+
+/* view titles at the site's weight */
+.view__title{font-weight:600;font-size:clamp(1.75rem,1.4rem + 1.2vw,2.4rem);letter-spacing:-.03em}
+
+/* the view description: one line, and the site's round plus for the rest */
+.view__introrow{display:flex;align-items:flex-start;gap:.75rem;margin-top:.8rem;max-width:62ch}
+.view__introrow > .view__intro{margin-top:0;flex:1 1 auto;min-width:0}
+.view__intro:not(.is-open){display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.view__more{flex:0 0 auto;position:relative;width:2rem;height:2rem;margin-top:-.15rem;padding:0;box-sizing:border-box;
+  border:1px solid var(--rule-strong);border-radius:50%;background:none;cursor:pointer}
+.view__more::before,.view__more::after{content:'';position:absolute;left:50%;top:50%;width:.75rem;height:1.5px;margin:-.75px 0 0 -.375rem;
+  background:var(--accent);transition:transform var(--t)}
+.view__more::after{transform:rotate(90deg)}
+.view__more[aria-expanded='true']::after{transform:rotate(0)}
+.view__more:hover{border-color:var(--accent)}
+@media print{ .view__intro:not(.is-open){display:block;-webkit-line-clamp:unset;overflow:visible} .view__more{display:none} }
+
+/* primary actions read as the site's filled button */
+.btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn--primary:hover{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+.btn--primary[disabled],.btn--primary[aria-disabled='true']{background:none;border-color:var(--rule);color:var(--text-muted)}
+
+/* Learn: five parts as tabs; each panel's own heading repeats its tab */
+.learn__tabs{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 2rem;margin-bottom:1.5rem;border-bottom:1px solid var(--rule)}
+.learn__tabs > .tabs{border-bottom:0;margin:0}
+.learn__tabs .learn__explain{margin:0;padding:.5rem 0}
+.learn__panel > .learn__part{border-top:0;padding-top:0;margin-top:0}
+#learn-tasks-h,#learn-examples-h,#learn-concepts-h,#learn-about-h,#learn-classic-h{
+  position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* Data, nothing loaded: the ways in lead, four across */
+.dv-empty > .dv-ways:first-child{margin-top:0;padding-top:0;border-top:0}
+@media (min-width:1100px){ .dv-start{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.dv-start__card{border-top:2px solid var(--accent)}
+
+/* Data: orientation, synthetic networks and documentation as the site's rows */
+.dv-rows{margin-top:2.5rem;border-bottom:1px solid var(--rule)}
+.dv-row{margin:0!important;padding:0!important;border-top:1px solid var(--rule)}
+.dv-row > summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 1.25rem;gap:.3rem 2rem;align-items:baseline;padding:.9rem 0}
+.dv-row > summary::-webkit-details-marker{display:none}
+.dv-row__t{font-size:1.0625rem;line-height:1.35;font-weight:550;letter-spacing:-.01em;color:var(--text)}
+.dv-row__sum{grid-column:1;font-size:var(--fs-small);line-height:1.5;color:var(--text-2);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dv-row__c{grid-column:2;grid-row:1;position:relative;width:.8rem;height:.8rem;justify-self:end;align-self:center}
+.dv-row__c::before,.dv-row__c::after{content:'';position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:var(--accent)}
+.dv-row__c::after{transform:rotate(90deg);transition:transform var(--t)}
+.dv-row[open] .dv-row__c::after{transform:rotate(0)}
+.dv-row > summary:hover .dv-row__t,.dv-row[open] .dv-row__t{color:var(--accent)}
+.dv-row > summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.dv-row__body{padding:0 0 1.5rem;max-width:var(--measure)}
+.dv-row__body .prose + .prose{margin-top:.6rem}
+@media (min-width:1000px){
+  .dv-row > summary{grid-template-columns:minmax(0,22rem) minmax(0,1fr) 1.25rem;gap:.3rem 2.5rem}
+  .dv-row__sum{grid-column:2;grid-row:1;-webkit-line-clamp:1}
+  .dv-row__c{grid-column:3}
+}
+.dv-rows .dv-orient,.dv-rows .dv-synth,.dv-rows .dv-about{margin-top:0;padding-top:0}
+@media print{ .dv-row:not([open]) > .dv-row__body{display:block} }
+
+/* one rule under the view head, not two (Network's "Who stands out") */
+.view__head + .standout{border-top:0;padding-top:0}
+
+/* the ways in: white cards with the site's accent top rule, under a section label */
+.dv-start__card{background:var(--bg)}
+.dv-start__card:hover{background:var(--bg-deep)}
+#dv-ways-h{font-family:var(--mono);font-size:var(--fs-mono);letter-spacing:var(--ls-mono);text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:.9rem}
+
+/* mixing matrix: a value on a mid-scale fill sits on a white label (groups.js chip) */
+.mx__chip{display:inline-block;padding:0 .3em;border-radius:2px;background:#fff;color:var(--text);line-height:1.45}

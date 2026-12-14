@@ -11,6 +11,7 @@
 
 import { html, useState, useEffect, useRef } from '../../../../vendor/preact.js';
 import { store } from '../../store.js';
+import { showLearnPart } from '../learn.js';
 import { listClassic, loadClassic } from '../../../core/classic.js';
 import { fmtInt } from '../../lib/format.js';
 
@@ -139,7 +140,7 @@ export function ClassicCard({ example: x, title = 'About this dataset' }) {
       <dt>What the study found</dt><dd>${x.findings}</dd>
       ${x.knownAnswers?.length > 0 && html`<dt>Reference values</dt><dd>${x.knownAnswers.map(k => html`<p>${k.key ? html`<span class="concept__k">${k.key}</span>: ` : ''}${k.meaning}</p>`)}</dd>`}
       ${x.lookFor?.length > 0 && html`<dt>What to look for</dt><dd><ul class="classic-card__list" style="margin:0;padding-left:1.1rem">${x.lookFor.map(l => html`<li>${l}</li>`)}</ul></dd>`}
-      ${x.assignment && html`<dt>Suggested assignment</dt><dd>${x.assignment.text}${x.assignment.a?.length ? html` <span class="small text2">(Networks 101: ${x.assignment.a.join(', ')}; <a class="linkish" href="#learn" onClick=${ev => { ev.preventDefault(); store.actions.setView('learn'); requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('learn-tasks')?.scrollIntoView({ block: 'start' }))); }}>Find it in the app</a>)</span>` : ''}</dd>`}
+      ${x.assignment && html`<dt>Suggested assignment</dt><dd>${x.assignment.text}${x.assignment.a?.length ? html` <span class="small text2">(Networks 101: ${x.assignment.a.join(', ')}; <a class="linkish" href="#learn" onClick=${ev => { ev.preventDefault(); showLearnPart('tasks'); store.actions.setView('learn'); requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('learn-tasks')?.scrollIntoView({ block: 'start' }))); }}>Find it in the app</a>)</span>` : ''}</dd>`}
       <dt>Citation</dt><dd>${x.citation} ${x.sourceUrls?.map((u, i) => html`${i ? ' · ' : ''}<a class="linkish" href=${u} target="_blank" rel="noopener">${i ? `Source ${i + 1}` : 'Source'}</a>`)}</dd>
       <dt>License</dt><dd>${x.license}${pending ? ' Loaded here from the development server only.' : ''}</dd>
       ${x.ethics && html`<dt>Ethics</dt><dd>${x.ethics}</dd>`}

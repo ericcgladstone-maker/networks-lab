@@ -5,17 +5,19 @@
 
 import { html } from '../../../../vendor/preact.js';
 import { store } from '../../store.js';
+import { showLearnPart } from '../learn.js';
 
 const REPO = 'https://github.com/ericcgladstone-maker/org-signal';
 
 // Opens Learn at the About section (from the Data start page). Learn loads
 // on demand, so this waits (up to 3 s) for the section to exist.
 export function openAbout() {
+  showLearnPart('about');
   store.actions.setView('learn', { focus: false });
   const t0 = performance.now();
   const go = () => {
     const el = document.getElementById('learn-about');
-    if (el) { el.scrollIntoView({ block: 'start' }); el.querySelector('h2')?.focus({ preventScroll: true }); }
+    if (el && el.offsetParent) { el.scrollIntoView({ block: 'start' }); el.querySelector('h2')?.focus({ preventScroll: true }); }
     else if (performance.now() - t0 < 3000) requestAnimationFrame(go);
   };
   requestAnimationFrame(go);

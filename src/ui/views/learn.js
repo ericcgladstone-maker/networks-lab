@@ -15,6 +15,24 @@ import { SECTIONS, TEACH, TASKS, EXAMPLES } from './learn/concepts.js';
 import { DIAGRAMS } from './learn/diagrams.js';
 import { ClassicList, ClassicCard } from './learn/classic.js';
 import { About } from './learn/about.js';
+import { Tabs } from '../build/shared.js';
+
+// Learn's five parts are tabs (2026-12-13 redesign pass). Every part stays
+// rendered, the inactive ones hidden, so ids such as learn-about and
+// learn-<key> always exist; anything that jumps into Learn names its part
+// with showLearnPart() first.
+const PARTS = [
+  { id: 'tasks', label: 'Find it in the app' },
+  { id: 'examples', label: 'Worked examples' },
+  { id: 'classic', label: 'Classic datasets' },
+  { id: 'concepts', label: 'Concepts' },
+  { id: 'about', label: 'About and limits' },
+];
+let pendingPart = null;
+export function showLearnPart(id) {
+  pendingPart = id;
+  window.dispatchEvent(new CustomEvent('orgsignal:learn-part', { detail: id }));
+}
 
 // Every glossary key appears once: in its section, or under "More measures".
 function allSections() {
@@ -91,6 +109,12 @@ export function LearnView() {
   const loadedExample = useStore(s => s.dataset?.meta?.example);
   const explain = useStore(s => s.explain !== false);
   const [q, setQ] = useState('');
+  const [part, setPart] = useState(() => { const p = pendingPart; pendingPart = null; return p || 'tasks'; });
+  useEffect(() => {
+    const on = e => { pendingPart = null; setPart(e.detail); };
+    window.addEventListener('orgsignal:learn-part', on);
+    return () => window.removeEventListener('orgsignal:learn-part', on);
+  }, []);
   const sections = useMemo(allSections, []);
   const key = learnKey && (GLOSSARY[learnKey] ? learnKey : GLOSSARY_ALIASES[learnKey]);
   const shown = useMemo(() => {
@@ -102,6 +126,7 @@ export function LearnView() {
   // Opening #learn/<key> scrolls to that concept and moves focus to it.
   useEffect(() => {
     if (!key) return;
+    setPart('concepts');
     if (q) setQ('');
     const go = () => {
       const el = document.getElementById(`learn-${key}`);
@@ -115,32 +140,35 @@ export function LearnView() {
   const count = shown.reduce((a, s) => a + s.keys.length, 0);
   return html`<div class="view learn">
     <${ViewHead} title="Learn" purpose=${false} intro="Definitions, interpretation, worked examples, and limitations for the measures used throughout Org Signal." />
-    <nav class="tlinks learn__jump" aria-label="On this page">
-      <a class="tlink" href="#learn-tasks" onClick=${e => { e.preventDefault(); document.getElementById('learn-tasks')?.scrollIntoView({ block: 'start' }); }}>Find it in the app</a>
-      <a class="tlink" href="#learn-examples" onClick=${e => { e.preventDefault(); document.getElementById('learn-examples')?.scrollIntoView({ block: 'start' }); }}>Worked examples</a>
-      <a class="tlink" href="#learn-classic" onClick=${e => { e.preventDefault(); document.getElementById('learn-classic')?.scrollIntoView({ block: 'start' }); }}>Classic datasets</a>
-      <a class="tlink" href="#learn-concepts" onClick=${e => { e.preventDefault(); document.getElementById('learn-concepts')?.scrollIntoView({ block: 'start' }); }}>Concepts</a>
-      <a class="tlink" href="#learn-about" onClick=${e => { e.preventDefault(); document.getElementById('learn-about')?.scrollIntoView({ block: 'start' }); }}>About and limits</a>
-      <span class="small text2 learn__explain">Interpretive notes: ${explain ? 'on' : 'off'}. When on, an Interpretation note appears under the numbers in every view. <button type="button" class="tlink tlink--quiet" onClick=${() => store.actions.setExplain(!explain)}>Turn ${explain ? 'off' : 'on'}</button></span>
-    </nav>
+    <div class="learn__tabs">
+      <${Tabs} tabs=${PARTS} value=${part} onChange=${setPart} label="Learn" />
+      <p class="small text2 learn__explain">Interpretive notes: ${explain ? 'on' : 'off'}. When on, an Interpretation note appears under the numbers in every view. <button type="button" class="tlink tlink--quiet" onClick=${() => store.actions.setExplain(!explain)}>Turn ${explain ? 'off' : 'on'}</button></p>
+    </div>
 
+    <div class="learn__panel" role="tabpanel" id="obpanel-tasks" aria-labelledby="obtab-tasks" hidden=${part !== 'tasks'}>
     <section class="section learn__part" id="learn-tasks" aria-labelledby="learn-tasks-h">
       <h2 id="learn-tasks-h">Find it in the app</h2>
       <p class="prose">Common network-analysis questions, with links to the views and measures used to address them.</p>
       <${Tasks} />
     </section>
+    </div>
 
+    <div class="learn__panel" role="tabpanel" id="obpanel-examples" aria-labelledby="obtab-examples" hidden=${part !== 'examples'}>
     <section class="section learn__part" id="learn-examples" aria-labelledby="learn-examples-h">
       <h2 id="learn-examples-h">Worked examples</h2>
       <p class="prose">Small networks with known structure that can be opened in Build, modified, and analyzed.</p>
       <${Examples} />
     </section>
+    </div>
 
+    <div class="learn__panel" role="tabpanel" id="obpanel-classic" aria-labelledby="obtab-classic" hidden=${part !== 'classic'}>
     <div class="learn__part" id="learn-classic">
       ${loadedExample?.classic && html`<${ClassicCard} example=${loadedExample} title="Loaded now" />`}
       <${ClassicList} headingId="learn-classic-h" />
     </div>
+    </div>
 
+    <div class="learn__panel" role="tabpanel" id="obpanel-concepts" aria-labelledby="obtab-concepts" hidden=${part !== 'concepts'}>
     <section class="section learn__part" id="learn-concepts" aria-labelledby="learn-concepts-h">
       <div class="learn__concepts-head">
         <h2 id="learn-concepts-h">Concepts</h2>
@@ -156,7 +184,10 @@ export function LearnView() {
         ${s.keys.map(k => html`<${Concept} k=${k} key=${k} target=${k === key} />`)}
       </div>`)}
     </section>
+    </div>
 
+    <div class="learn__panel" role="tabpanel" id="obpanel-about" aria-labelledby="obtab-about" hidden=${part !== 'about'}>
     <${About} />
+    </div>
   </div>`;
 }

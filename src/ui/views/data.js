@@ -279,17 +279,6 @@ function EmptyState({ onFiles }) {
   };
   const ext = (href, text, cls = 'tlink') => html`<a class=${cls} href=${href} target="_blank" rel="noopener">${text} <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>`;
   return html`<div class="empty dv-empty">
-    <section class="dv-orient" aria-labelledby="dv-orient-h">
-      <h2 id="dv-orient-h">About Org Signal</h2>
-      <div class="prose dv-orient__text">
-        <p>I built Org Signal as a browser-based environment for teaching and conducting social network analysis. You can construct a network directly, generate one whose underlying structure is known, work with a published network, or import empirical records and define how those records become ties.</p>
-        <p>The same analysis environment then provides network visualization, person- and group-level measures, comparisons with random networks, uncertainty in rankings, change over time, content analysis, and export of networks, figures, tables, and methods documentation.</p>
-        <p>The analysis engine is built for research use. Its network measures have been checked against NetworkX, exact calculations, and closed-form reference cases across roughly 21 million comparisons. Statistical procedures are calibrated through simulation, and generated networks can be compared with the known structures from which they were produced.</p>
-        <p>Files are read locally in the browser.</p>
-      </div>
-      <p class="dv-orient__lab">${ext(LAB, 'Research context, validation, and current limits', 'tlink dv-lab')}</p>
-      <p class="dv-orient__lab dv-orient__walk">${ext(WALKTHROUGH, 'Interactive walkthrough: Analyzing Social Network Data', 'tlink dv-lab')}</p>
-    </section>
     <section class="dv-ways" aria-labelledby="dv-ways-h">
       <h2 id="dv-ways-h" class="section__title">Choose a way in</h2>
       <ul class="dv-start" aria-labelledby="dv-ways-h">
@@ -314,17 +303,36 @@ function EmptyState({ onFiles }) {
     </section>
     <div class="dv-classic" id="dv-classic"><${ClassicList} level=${3} headingId="dv-classic-h" limit=${4}
       intro="Org Signal includes published networks that can be used to learn measures, reproduce documented results, and compare an analysis with a known reference case." /></div>
-    <section class="dv-synth" aria-labelledby="dv-synth-h">
-      <h3 id="dv-synth-h" class="dv-h3">Synthetic networks</h3>
+    <div class="dv-rows">
+    <details class="dv-row dv-orient">
+      <summary class="dv-row__s"><span class="dv-row__t" id="dv-orient-h">About Org Signal</span><span class="dv-row__sum">A browser-based environment for teaching and conducting social network analysis.</span><span class="dv-row__c" aria-hidden="true"></span></summary>
+      <div class="dv-row__body">
+      <div class="prose dv-orient__text">
+        <p>I built Org Signal as a browser-based environment for teaching and conducting social network analysis. You can construct a network directly, generate one whose underlying structure is known, work with a published network, or import empirical records and define how those records become ties.</p>
+        <p>The same analysis environment then provides network visualization, person- and group-level measures, comparisons with random networks, uncertainty in rankings, change over time, content analysis, and export of networks, figures, tables, and methods documentation.</p>
+        <p>The analysis engine is built for research use. Its network measures have been checked against NetworkX, exact calculations, and closed-form reference cases across roughly 21 million comparisons. Statistical procedures are calibrated through simulation, and generated networks can be compared with the known structures from which they were produced.</p>
+        <p>Files are read locally in the browser.</p>
+      </div>
+      <p class="dv-orient__lab">${ext(LAB, 'Research context, validation, and current limits', 'tlink dv-lab')}</p>
+      <p class="dv-orient__lab dv-orient__walk">${ext(WALKTHROUGH, 'Interactive walkthrough: Analyzing Social Network Data', 'tlink dv-lab')}</p>
+          </div>
+    </details>
+    <details class="dv-row dv-synth">
+      <summary class="dv-row__s"><span class="dv-row__t" id="dv-synth-h">Synthetic networks</span><span class="dv-row__sum">Organizations and online communities whose underlying structure is specified in advance.</span><span class="dv-row__c" aria-hidden="true"></span></summary>
+      <div class="dv-row__body">
       <p class="prose">You can also generate organizations and online communities whose underlying structure is specified in advance. Generated worlds can include departments, brokers, silos, reorganizations, departures, communities, content patterns, and diffusion processes.</p>
       <p class="prose">Org Signal can write these worlds into the kinds of records produced by the selected communication medium, which can then be reconstructed through the same import and construction pipeline used for empirical data. The recovery check compares the resulting analysis with the structure used to generate the world.</p>
       <p><button type="button" class="tlink tlink--arrow" onClick=${() => store.actions.setView('generate')}>Open Generate</button></p>
-    </section>
-    <section class="dv-about" aria-labelledby="dv-about-h">
-      <h3 id="dv-about-h" class="dv-h3">Research context and documentation</h3>
+          </div>
+    </details>
+    <details class="dv-row dv-about">
+      <summary class="dv-row__s"><span class="dv-row__t" id="dv-about-h">Research context and documentation</span><span class="dv-row__sum">Org Signal is part of the Networks Lab at Graystone Industries.</span><span class="dv-row__c" aria-hidden="true"></span></summary>
+      <div class="dv-row__body">
       <p class="prose">Org Signal is part of the Networks Lab at Graystone Industries. The Networks Lab page describes the research logic behind the system, validation procedures, current limitations, teaching materials, and source documentation.</p>
       <p class="tlinks">${ext(LAB, 'Read about Org Signal in the Networks Lab')}${ext(REPO, 'Source and documentation')}</p>
-    </section>
+          </div>
+    </details>
+    </div>
   </div>`;
 }
 

@@ -467,14 +467,34 @@ export function useFocusHeading(ref) {
 // View heading. Each view writes its own intro, a statement of what the view
 // reports (copy audit 2026-10-04: no rhetorical question in front of it).
 // `purpose`, when a caller passes one, is shown first as before.
+// 2026-12-13 redesign pass: the intro shows one line, as the site's rows
+// do, and a round plus opens the rest. The plus appears only when the
+// intro is longer than its line; print and hidden-title heads show it all.
+let introSeq = 0;
 export function ViewHead({ title, intro, actions, hiddenTitle = false, purpose }) {
   const ref = useRef(null);
   useFocusHeading(ref);
   const q = purpose || null;
+  const pRef = useRef(null);
+  const [open, setOpen] = useState(false);
+  const [long, setLong] = useState(false);
+  const [pid] = useState(() => 'view-intro-' + (++introSeq));
+  useLayoutEffect(() => {
+    const el = pRef.current; if (!el) return;
+    const measure = () => { if (!el.classList.contains('is-open')) setLong(el.scrollHeight > el.clientHeight + 2); };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(measure); ro.observe(el);
+    return () => ro.disconnect();
+  }, [intro, q]);
   return html`<header class=${hiddenTitle ? 'visually-hidden' : 'view__head'}>
     <div class="grow">
       <h1 class="view__title" tabindex="-1" ref=${ref}>${title}</h1>
-      ${(q || intro) && html`<p class="view__intro">${q && html`<span class="view__purpose">${q}</span>${intro ? ' ' : ''}`}${intro}</p>`}
+      ${(q || intro) && html`<div class="view__introrow">
+        <p class=${'view__intro' + (open ? ' is-open' : '')} id=${pid} ref=${pRef}>${q && html`<span class="view__purpose">${q}</span>${intro ? ' ' : ''}`}${intro}</p>
+        ${(long || open) && html`<button type="button" class="view__more" aria-expanded=${open ? 'true' : 'false'} aria-controls=${pid}
+          aria-label=${open ? 'Show less of the description' : 'Show the full description'} onClick=${() => setOpen(o => !o)}></button>`}
+      </div>`}
     </div>
     ${actions && html`<div class="view__actions">${actions}</div>`}
   </header>`;
