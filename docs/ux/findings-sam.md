@@ -1,6 +1,6 @@
 I couldn't create `findings-sam.md`: the harness refused the write with "Subagents should return findings as text, not write report files". The full content is below for you to save at `SCRATCH/ux/findings-sam.md`.
 
-The 98 screenshots (`.png`) are in `/private/tmp/claude-501/-Users-ericgladstone-My-Drive--eric-c-gladstone-gmail-com--Projects-Software-Org-Signal/28c7544b-bf65-4ca4-99cc-4f4f74736ee5/scratchpad/ux/sam/shots/`. Scripts and `console.log` are one level up in `ux/sam/`. I stopped my browser and the 8822 server; if another tester was sharing port 8822, it is down too.
+The 98 screenshots (`.png`) are in `/tmp/networks-lab/ux/sam/shots/`. Scripts and `console.log` are one level up in `ux/sam/`. I stopped my browser and the 8822 server; if another tester was sharing port 8822, it is down too.
 
 **Top 10 findings**
 1. **S1, blocker:** Sam's four accounts are never joined. Gmail, LinkedIn, X and WhatsApp each come in as a different owner (Felipe Ferreira, Jae Rasmussen, Elif Cuevas, Ximena Sato), so the network is four separate islands. "Who is who" says "No likely duplicates were found" and there is no manual merge anywhere, so "who connects my worlds" can't be answered.

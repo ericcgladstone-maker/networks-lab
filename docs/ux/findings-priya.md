@@ -1,4 +1,4 @@
-I could not write `SCRATCH/ux/findings-priya.md`: the harness blocked writing a report file from this agent. The full findings are below instead, ready to save to that path. Screenshots (124) are in `SCRATCH/ux/priya/shots/`, downloads in `SCRATCH/ux/priya/dl/`, console capture in `SCRATCH/ux/priya/console.log`. SCRATCH is `/private/tmp/claude-501/-Users-ericgladstone-My-Drive--eric-c-gladstone-gmail-com--Projects-Software-Org-Signal/28c7544b-bf65-4ca4-99cc-4f4f74736ee5/scratchpad`. No app code was changed.
+I could not write `SCRATCH/ux/findings-priya.md`: the harness blocked writing a report file from this agent. The full findings are below instead, ready to save to that path. Screenshots (124) are in `SCRATCH/ux/priya/shots/`, downloads in `SCRATCH/ux/priya/dl/`, console capture in `SCRATCH/ux/priya/console.log`. SCRATCH is `/tmp/networks-lab`. No app code was changed.
 
 ## Top 10 findings
 1. **P1 (blocker):** the recovery check never appears. "Generate and analyze" jumps to Network and the Generate page forgets the run, so the panel is never shown (`src/ui/generate/index.js`).

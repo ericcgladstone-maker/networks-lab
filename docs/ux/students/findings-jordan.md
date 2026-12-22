@@ -5,7 +5,7 @@
 - **Session:** about 45 minutes of student time, nothing installed, no app code read.
 - **No long waits:** generating took 1.3–2.5s, rank stability 0.3–0.5s, before/after Compare 2.7–3.2s, the Time view about 1.3s.
 - **No console errors or warnings** were logged during the session.
-- **Screenshots** are in `SCRATCH/ux/students/jordan/shots/`, where SCRATCH = `/private/tmp/claude-501/-Users-ericgladstone-My-Drive--eric-c-gladstone-gmail-com--Projects-Software-Org-Signal/28c7544b-bf65-4ca4-99cc-4f4f74736ee5/scratchpad`. Exported files are in `SCRATCH/ux/students/jordan/dl/`.
+- **Screenshots** are in `SCRATCH/ux/students/jordan/shots/`, where SCRATCH = `/tmp/networks-lab`. Exported files are in `SCRATCH/ux/students/jordan/dl/`.
 
 ## A5: two generated workplaces, about 25 minutes
 

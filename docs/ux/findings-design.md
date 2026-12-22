@@ -1,6 +1,6 @@
 I couldn't write `SCRATCH/ux/findings-design.md`: the harness blocks subagents from writing report files and told me to return the content as text instead. The full report is below, ready to save under that path. The screenshots and the scripts that take them are saved. No app code was changed.
 
-Screenshots are in `/private/tmp/claude-501/-Users-ericgladstone-My-Drive--eric-c-gladstone-gmail-com--Projects-Software-Org-Signal/28c7544b-bf65-4ca4-99cc-4f4f74736ee5/scratchpad/ux/design/shots/`:
+Screenshots are in `/tmp/networks-lab/ux/design/shots/`:
 - site captures `site-*`
 - app captures `app-<view>-{1440,390}.png`
 - side-by-side images `sbs-type-header.png`, `sbs-figures.png`, `sbs-palette-drift.png`, `sbs-head-drift.png`, `sbs-phone.png`

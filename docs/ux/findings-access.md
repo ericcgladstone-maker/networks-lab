@@ -1,4 +1,4 @@
-I couldn't write `SCRATCH/ux/findings-access.md`: the harness blocks subagents from writing report files. The full findings are below instead, ready to save under that name. Everything else is in `SCRATCH/ux/access/`: screenshots in `shots/`, the test scripts (`*.mjs`), the error-test files in `errfiles/`, and raw data (`contrast.json`, `sr-summary.json`, `ax-*.json`, `perf-5k.json`, `perf-50k.json`). SCRATCH is `/private/tmp/claude-501/-Users-ericgladstone-My-Drive--eric-c-gladstone-gmail-com--Projects-Software-Org-Signal/28c7544b-bf65-4ca4-99cc-4f4f74736ee5/scratchpad`. No app code was changed.
+I couldn't write `SCRATCH/ux/findings-access.md`: the harness blocks subagents from writing report files. The full findings are below instead, ready to save under that name. Everything else is in `SCRATCH/ux/access/`: screenshots in `shots/`, the test scripts (`*.mjs`), the error-test files in `errfiles/`, and raw data (`contrast.json`, `sr-summary.json`, `ax-*.json`, `perf-5k.json`, `perf-50k.json`). SCRATCH is `/tmp/networks-lab`. No app code was changed.
 
 # Networks Lab v2: accessibility, mobile and performance findings
 

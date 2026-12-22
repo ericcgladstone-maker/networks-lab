@@ -1,6 +1,6 @@
 I reviewed every view and sub-view at 1440×900 and 390×844, with nothing loaded, with the sample organization, with the Draw example, with pasted ties (a path, a short chain, and lines with errors), and with an unreadable import. I also walked the ego interview through all 6 steps. I did not change any app code.
 
-Screenshots are in `S = /private/tmp/claude-501/-Users-ericgladstone-My-Drive--eric-c-gladstone-gmail-com--Projects-Software-Org-Signal/28c7544b-bf65-4ca4-99cc-4f4f74736ee5/scratchpad/ux/learnability/shots/` (scripts `s1`–`s9.mjs` are in the folder above it). The server is still running on port 8885.
+Screenshots are in `S = /tmp/networks-lab/ux/learnability/shots/` (scripts `s1`–`s9.mjs` are in the folder above it). The server is still running on port 8885.
 
 ## (a) Findings, most important first
 

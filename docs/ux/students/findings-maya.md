@@ -113,4 +113,4 @@ Two things break it:
 - The perceived-network wizard has clear steps (People → Informants → Reports → Compare), per-informant tie counts in the dropdown, and an accuracy table that is correct and easy to read.
 - On phone, the matrix fits without horizontal scrolling.
 
-Everything is in `/private/tmp/claude-501/-Users-ericgladstone-My-Drive--eric-c-gladstone-gmail-com--Projects-Software-Org-Signal/28c7544b-bf65-4ca4-99cc-4f4f74736ee5/scratchpad/ux/students/maya/`: screenshots in `shots/`, the A1 export at `dl/network.png`, and the A11 perception spec in `ties.mjs`.
+Everything is in `/tmp/networks-lab/ux/students/maya/`: screenshots in `shots/`, the A1 export at `dl/network.png`, and the A11 perception spec in `ties.mjs`.

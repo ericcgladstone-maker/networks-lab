@@ -26,8 +26,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const PLAYWRIGHT = process.env.PLAYWRIGHT_CORE || '/Users/ericgladstone/code/Website Fun With Trains/tests/node_modules/playwright-core/index.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const APP = path.resolve(HERE, '../..');
-const DEFAULT_OUT = '/private/tmp/claude-501/-Users-ericgladstone-My-Drive--eric-c-gladstone-gmail-com--Projects-Software-Org-Signal/28c7544b-bf65-4ca4-99cc-4f4f74736ee5/scratchpad/xbrowser';
-const SLACK_ZIP_DIR = process.env.SLACK_ZIP_DIR || '/private/tmp/claude-501/-Users-ericgladstone-My-Drive--eric-c-gladstone-gmail-com--Projects-Software-Org-Signal/28c7544b-bf65-4ca4-99cc-4f4f74736ee5/scratchpad/site-shots/dl';
+const DEFAULT_OUT = '/tmp/networks-lab/xbrowser';
+const SLACK_ZIP_DIR = process.env.SLACK_ZIP_DIR || '/tmp/networks-lab/site-shots/dl';
 
 // ---- arguments ---------------------------------------------------------------
 const argv = process.argv.slice(2);
