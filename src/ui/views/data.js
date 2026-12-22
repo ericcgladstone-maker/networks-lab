@@ -15,7 +15,7 @@
 // analyze your own exports (the drop zone below), then a link to Learn and
 // the classic datasets library (learn/classic.js). A loaded classic dataset
 // shows its card above the sources.
-// A dropped Org Signal project file is recognized and opened here too (C9).
+// A dropped Networks Lab project file is recognized and opened here too (C9).
 //
 // Pieces live in ./data/: io.js (reading, detecting, importing, naming),
 // inputs.js (the input list and column mapper), report.js (import report),
@@ -40,7 +40,7 @@ export { ReportView };
 // The note every data state carries: nothing persists (S19).
 export const NOT_STORED = 'Loaded data is not kept: reloading or closing this tab erases it. To keep it, save a project under Methods & Export.';
 // Suggested text for the shell's leave-page warning (beforeunload).
-export const LEAVE_WARNING = 'Leave Org Signal? The loaded data is not stored anywhere, so leaving or reloading erases it.';
+export const LEAVE_WARNING = 'Leave Networks Lab? The loaded data is not stored anywhere, so leaving or reloading erases it.';
 
 // ---- view ---------------------------------------------------------------------
 
@@ -173,7 +173,7 @@ export function DataView() {
   };
 
   const showInputs = inputs.length > 0 && !pending;
-  // The landing page opens with its own orientation ("About Org Signal").
+  // The landing page opens with its own orientation ("About Networks Lab").
   const landing = !hasData && !inputs.length && !pending && !projects.length;
   return html`<div class="view view--col dv">
     <${ViewHead} title="Data" intro=${landing ? null : DATA_INTRO}
@@ -230,7 +230,7 @@ function actionNote({ detecting, toImport, toJoin, skipped, hasData, mode }) {
 
 // A preset of Generate: same engine, same recovery check and banner
 // (loaded by store.actions.loadSample, which every empty state shares).
-const DATA_INTRO = 'Import and review empirical data, open a saved project, or begin with a network constructed in Org Signal. The import review records what each source contains, the ties its records can support, and the limits of the resulting network.';
+const DATA_INTRO = 'Import and review empirical data, open a saved project, or begin with a network constructed in Networks Lab. The import review records what each source contains, the ties its records can support, and the limits of the resulting network.';
 
 export const SAMPLE_SPEC = { context: 'workplace', medium: 'slack', structure: 'bridge-dependent', size: 96, seed: 1, content: 'light' };
 
@@ -245,19 +245,19 @@ const HOWTO = [
 
 // Nothing loaded: the landing page, in Eric's wording
 // (docs/ux/copy-landing-eric-2026-10-04.md): an orientation with the link to
-// the Networks Lab, four ways in, the import area, the classic datasets (the
+// the Networks Lab page, four ways in, the import area, the classic datasets (the
 // first four, then all on request), synthetic networks and About. The sample
 // organization stays one click away from every analysis view's empty state
 // (store.actions.loadSample) and from Generate.
 const LAB = 'https://graystoneindustries.co/lab/';
 // The narrated walkthrough talk (full size; also on graystoneindustries.co/talks/).
-const WALKTHROUGH = 'https://orgsignalwalkthrough.eric-c-gladstone.workers.dev';
-const REPO = 'https://github.com/ericcgladstone-maker/org-signal';
+const WALKTHROUGH = 'https://networkslabwalkthrough.eric-c-gladstone.workers.dev';
+const REPO = 'https://github.com/ericcgladstone-maker/networks-lab';
 const START = [
   { id: 'build', title: 'Draw or construct a network', text: 'Draw people and ties directly, conduct an ego-network interview, collect a roster or perceived-network survey, or paste a tie list.', action: 'Open Build' },
   { id: 'generate', title: 'Generate a network with known structure', text: 'Create a synthetic organization or online community with specified departments, brokers, silos, change over time, or diffusion processes, then compare the analysis with the structure used to generate it.', action: 'Open Generate' },
-  { id: 'import', title: 'Analyze empirical data', text: 'Import communication, calendar, messaging, social-platform, survey, spreadsheet, or standard network files. Org Signal reviews what each source contains and how its records can be used to construct ties.', action: 'Choose files to import' },
-  { id: 'classic', title: 'Work with a published network', text: 'Load a classic network with a documented substantive result and reference values that can be reproduced within Org Signal.', action: 'Browse classic datasets' },
+  { id: 'import', title: 'Analyze empirical data', text: 'Import communication, calendar, messaging, social-platform, survey, spreadsheet, or standard network files. Networks Lab reviews what each source contains and how its records can be used to construct ties.', action: 'Choose files to import' },
+  { id: 'classic', title: 'Work with a published network', text: 'Load a classic network with a documented substantive result and reference values that can be reproduced within Networks Lab.', action: 'Browse classic datasets' },
 ];
 
 function EmptyState({ onFiles }) {
@@ -294,21 +294,21 @@ function EmptyState({ onFiles }) {
     <p class="dv-learn">New to network analysis? <a class="tlink tlink--arrow" href="#learn" onClick=${e => { e.preventDefault(); store.actions.setView('learn'); }}>Learn the ideas</a></p>
     <section class="dv-import" id="dv-import" aria-labelledby="dv-import-h" tabindex="-1">
       <h3 id="dv-import-h" class="dv-h3">Analyze empirical data</h3>
-      <p class="dv-privacy">Files are read and analyzed in this browser. Loaded data remain in the current tab unless you save an Org Signal project. Build drafts can be retained in this browser, and an API key is stored only when you explicitly choose to remember it.</p>
+      <p class="dv-privacy">Files are read and analyzed in this browser. Loaded data remain in the current tab unless you save a Networks Lab project. Build drafts can be retained in this browser, and an API key is stored only when you explicitly choose to remember it.</p>
       <div class="dv-empty__drop"><${DropZone} onFiles=${onFiles} /></div>
-      <p class="small text2 dv-sources">Org Signal reads Slack, Microsoft Teams, email, Gmail Takeout, Google and Outlook calendars, WhatsApp, LinkedIn, X, Telegram, iMessage, Messenger, Instagram, Discord, Reddit, Bluesky, Mastodon, Threads, survey responses, Network Canvas data, GraphML, GEXF, GML, Pajek, UCINET DL, ordinary who-to-whom tables, and Org Signal project files.</p>
+      <p class="small text2 dv-sources">Networks Lab reads Slack, Microsoft Teams, email, Gmail Takeout, Google and Outlook calendars, WhatsApp, LinkedIn, X, Telegram, iMessage, Messenger, Instagram, Discord, Reddit, Bluesky, Mastodon, Threads, survey responses, Network Canvas data, GraphML, GEXF, GML, Pajek, UCINET DL, ordinary who-to-whom tables, and Networks Lab project files.</p>
       <details class="disclose dv-howto"><summary>How to get an export</summary>
         <dl class="dv-howto__list">${HOWTO.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
       </details>
     </section>
     <div class="dv-classic" id="dv-classic"><${ClassicList} level=${3} headingId="dv-classic-h" limit=${4}
-      intro="Org Signal includes published networks that can be used to learn measures, reproduce documented results, and compare an analysis with a known reference case." /></div>
+      intro="Networks Lab includes published networks that can be used to learn measures, reproduce documented results, and compare an analysis with a known reference case." /></div>
     <div class="dv-rows">
     <details class="dv-row dv-orient">
-      <summary class="dv-row__s"><span class="dv-row__t" id="dv-orient-h">About Org Signal</span><span class="dv-row__sum">A browser-based environment for teaching and conducting social network analysis.</span><span class="dv-row__c" aria-hidden="true"></span></summary>
+      <summary class="dv-row__s"><span class="dv-row__t" id="dv-orient-h">About Networks Lab</span><span class="dv-row__sum">A browser-based environment for teaching and conducting social network analysis.</span><span class="dv-row__c" aria-hidden="true"></span></summary>
       <div class="dv-row__body">
       <div class="prose dv-orient__text">
-        <p>I built Org Signal as a browser-based environment for teaching and conducting social network analysis. You can construct a network directly, generate one whose underlying structure is known, work with a published network, or import empirical records and define how those records become ties.</p>
+        <p>I built Networks Lab as a browser-based environment for teaching and conducting social network analysis. You can construct a network directly, generate one whose underlying structure is known, work with a published network, or import empirical records and define how those records become ties.</p>
         <p>The same analysis environment then provides network visualization, person- and group-level measures, comparisons with random networks, uncertainty in rankings, change over time, content analysis, and export of networks, figures, tables, and methods documentation.</p>
         <p>The analysis engine is built for research use. Its network measures have been checked against NetworkX, exact calculations, and closed-form reference cases across roughly 21 million comparisons. Statistical procedures are calibrated through simulation, and generated networks can be compared with the known structures from which they were produced.</p>
         <p>Files are read locally in the browser.</p>
@@ -321,15 +321,15 @@ function EmptyState({ onFiles }) {
       <summary class="dv-row__s"><span class="dv-row__t" id="dv-synth-h">Synthetic networks</span><span class="dv-row__sum">Organizations and online communities whose underlying structure is specified in advance.</span><span class="dv-row__c" aria-hidden="true"></span></summary>
       <div class="dv-row__body">
       <p class="prose">You can also generate organizations and online communities whose underlying structure is specified in advance. Generated worlds can include departments, brokers, silos, reorganizations, departures, communities, content patterns, and diffusion processes.</p>
-      <p class="prose">Org Signal can write these worlds into the kinds of records produced by the selected communication medium, which can then be reconstructed through the same import and construction pipeline used for empirical data. The recovery check compares the resulting analysis with the structure used to generate the world.</p>
+      <p class="prose">Networks Lab can write these worlds into the kinds of records produced by the selected communication medium, which can then be reconstructed through the same import and construction pipeline used for empirical data. The recovery check compares the resulting analysis with the structure used to generate the world.</p>
       <p><button type="button" class="tlink tlink--arrow" onClick=${() => store.actions.setView('generate')}>Open Generate</button></p>
           </div>
     </details>
     <details class="dv-row dv-about">
-      <summary class="dv-row__s"><span class="dv-row__t" id="dv-about-h">Research context and documentation</span><span class="dv-row__sum">Org Signal is part of the Networks Lab at Graystone Industries.</span><span class="dv-row__c" aria-hidden="true"></span></summary>
+      <summary class="dv-row__s"><span class="dv-row__t" id="dv-about-h">Research context and documentation</span><span class="dv-row__sum">Research logic, validation, limitations, teaching materials, and source.</span><span class="dv-row__c" aria-hidden="true"></span></summary>
       <div class="dv-row__body">
-      <p class="prose">Org Signal is part of the Networks Lab at Graystone Industries. The Networks Lab page describes the research logic behind the system, validation procedures, current limitations, teaching materials, and source documentation.</p>
-      <p class="tlinks">${ext(LAB, 'Read about Org Signal in the Networks Lab')}${ext(REPO, 'Source and documentation')}</p>
+      <p class="prose">The Networks Lab page at Graystone Industries describes the research logic behind the system, validation procedures, current limitations, teaching materials, and source documentation.</p>
+      <p class="tlinks">${ext(LAB, 'Read about Networks Lab')}${ext(REPO, 'Source and documentation')}</p>
           </div>
     </details>
     </div>
@@ -344,7 +344,7 @@ function ProjectInputs({ projects, hasData, busy, onOpen, onRemove }) {
       if (p.error) return html`<article class="src dv-source"><div class="src__head"><h3 class="src__title">${p.name}</h3></div><p class="small"><${Flag} level="error">Not opened</${Flag}> ${p.error.message}</p><button type="button" class="tlink" onClick=${() => onRemove(p.id)}>Remove</button></article>`;
       const x = projectSummary(p.obj);
       return html`<article class="src dv-source" aria-label=${`Project: ${x.name}`}>
-        <div class="src__head"><h3 class="src__title">${x.name} <span class="muted dv-sub">· Org Signal project</span></h3>${x.savedAt && html`<span class="meta">saved ${new Date(x.savedAt).toLocaleString()}</span>`}</div>
+        <div class="src__head"><h3 class="src__title">${x.name} <span class="muted dv-sub">· Networks Lab project</span></h3>${x.savedAt && html`<span class="meta">saved ${new Date(x.savedAt).toLocaleString()}</span>`}</div>
         <p class="small text2 dv-files-line">${p.name}</p>
         <dl class="kv dv-kv"><dt>People</dt><dd>${fmtInt(x.people)}</dd><dt>${x.survey ? 'Reported ties and events' : 'Events'}</dt><dd>${fmtInt(x.events)}</dd><dt>Sources</dt><dd>${fmtInt(x.sources)}</dd></dl>
         <p class="small text2 dv-p">${x.nominations ? 'This survey project keeps who named whom: after opening, the import report lets you switch between the union, reciprocated-only and as-reported networks.' : x.survey ? 'This survey project was saved without who named whom, so it opens with the rule it was saved with. To compare union and reciprocated networks, import the response files instead.' : 'Opening it restores the data, the construction settings and every measure.'}</p>

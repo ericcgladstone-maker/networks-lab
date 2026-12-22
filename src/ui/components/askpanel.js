@@ -40,7 +40,7 @@ function PanelBody({ ds }) {
   const { providers, provider, keyState, refreshKey } = useProviderKey();
   const showSetup = useStore(s => !!s.ui?.askSetup);
   if (providers === null) return html`<${Loading}>Loading providers</${Loading}>`;
-  if (!providers.length) return html`<${Unavailable}>The language-model layer is not available in this build. Everything else in Org Signal works without it.</${Unavailable}>`;
+  if (!providers.length) return html`<${Unavailable}>The language-model layer is not available in this build. Everything else in Networks Lab works without it.</${Unavailable}>`;
   if (!keyState.has) {
     return html`<div class="askp__setup">
       <p class="small text2" style="margin:0 0 .4rem">Ask questions about this network in ordinary language, with your own API key. The answers cite computed results from the analysis engine, and nothing is sent until you ask.</p>

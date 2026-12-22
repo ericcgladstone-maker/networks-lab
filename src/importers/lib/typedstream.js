@@ -10,7 +10,7 @@
 //     0x82 -> uint32 LE follows;
 //   - then that many UTF-8 bytes: the message body.
 // Formatting runs, mentions and multi-part ranges are ignored; the text is all
-// Org Signal needs. A full port of crabstep would be needed for fidelity.
+// Networks Lab needs. A full port of crabstep would be needed for fidelity.
 
 const MARKER = new TextEncoder().encode('NSString');
 const HEADER = new TextEncoder().encode('streamtyped');

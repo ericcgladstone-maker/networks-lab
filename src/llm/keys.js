@@ -12,7 +12,7 @@
 // like a provider key, so a key cannot leak into a toast, a report or a bug
 // report even if a provider echoes it back.
 
-const PREFIX = 'orgsignal.llm.key.';
+const PREFIX = 'networkslab.llm.key.';
 
 // Every key handed to this module or to a provider adapter this session.
 // Kept so redact() can remove exact matches, including ones that do not look

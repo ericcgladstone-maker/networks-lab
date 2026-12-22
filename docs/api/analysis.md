@@ -428,7 +428,7 @@ Hand-computed checks are in `metrics.test.js`.
 
 Two-mode measures and projections are validated against networkx.algorithms.bipartite (`tools/accuracy/checks/twomode.mjs`, `test/accuracy/twomode.test.js`, `test/analysis/twomode.test.js`).
 
-Run `node --test 'test/analysis/**/*.test.js'`. Set `ORG_SIGNAL_SKIP_PERF=1` to skip the 12 s performance test.
+Run `node --test 'test/analysis/**/*.test.js'`. Set `NETWORKS_LAB_SKIP_PERF=1` to skip the 12 s performance test.
 
 ## Performance (Node 24.19, Apple silicon, one thread)
 

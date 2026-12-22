@@ -83,7 +83,7 @@ export function ResponsesIn({ onRead, idPrefix = 'ob-resp', busyLabel = 'Reading
     <div class="ob-row"><button type="button" class="btn" disabled=${busy} onClick=${fromFiles}>${busy ? busyLabel : 'Import response files'}</button>
       <span class="ob-note">Choose all of them at once; more can be added later.</span></div>
     <div class="field"><label class="field__label" for=${idPrefix + '-paste'}>Or paste responses from email</label>
-      <textarea id=${idPrefix + '-paste'} class="input" rows="3" placeholder="-----BEGIN ORG SIGNAL RESPONSE----- ... (several can be pasted together)"
+      <textarea id=${idPrefix + '-paste'} class="input" rows="3" placeholder="-----BEGIN NETWORKS LAB RESPONSE----- ... (several can be pasted together)"
         value=${paste} onInput=${e => setPaste(e.currentTarget.value)}></textarea></div>
     <div class="ob-row"><button type="button" class="tlink" disabled=${!paste.trim()} onClick=${fromPaste}>Read the pasted responses</button></div>
     <p class="ob-note ob-warn">Response files show exactly who named whom. Keep them to yourself: to share results with participants or a class, share the analyzed network or its exports (with contact details left out), not the files.</p>

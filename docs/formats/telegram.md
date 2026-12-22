@@ -131,7 +131,7 @@ Sections appear only if they were selected. Write the importer to tolerate any s
 
 ---
 
-## 3. Mapping to the Org Signal model
+## 3. Mapping to the Networks Lab model
 
 | Internal | Source |
 |---|---|

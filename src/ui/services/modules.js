@@ -25,7 +25,7 @@ export function mockSize() {
 export async function tryImport(path) {
   if (cache.has(path)) return cache.get(path);
   const p = import(path).then(m => m, err => {
-    console.info(`[org-signal] optional module ${path} not loaded: ${err.message}`);
+    console.info(`[networks-lab] optional module ${path} not loaded: ${err.message}`);
     return null;
   });
   cache.set(path, p);

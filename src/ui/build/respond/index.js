@@ -32,7 +32,7 @@ export function isRespondentHash(hash) {
 
 export function mountRespondent(el) {
   ensureBuildCss();
-  document.title = 'Survey · Org Signal';
+  document.title = 'Survey · Networks Lab';
   document.documentElement.dataset.mode = 'respond';
   render(html`<${RespondentApp} />`, el);
 }
@@ -52,7 +52,7 @@ export function RespondentApp() {
     catch (e) { setState({ def: null, error: e.message }); }
   };
   return html`<div class="rs">
-    <header class="rs-head"><div class="rs-head__inner"><span class="brand__name">Org Signal</span><span class="meta">Survey</span></div></header>
+    <header class="rs-head"><div class="rs-head__inner"><span class="brand__name">Networks Lab</span><span class="meta">Survey</span></div></header>
     <main id="main" tabindex="-1" class="view view--col ob rs-main">
       ${def ? html`<${Survey} def=${def} />` : html`
         <header class="view__head"><div class="grow"><h1 class="view__title">${error ? 'This survey could not be opened' : 'Open a survey'}</h1>
@@ -75,7 +75,7 @@ function Privacy() {
   </section>`;
 }
 
-const draftKey = def => `orgsignal.respond.${def.id}`;
+const draftKey = def => `networkslab.respond.${def.id}`;
 
 function Survey({ def }) {
   const [draft, setDraft] = useState(() => storage.get(draftKey(def), null) || { personId: null, label: '', answers: {}, session: null, step: 0 });

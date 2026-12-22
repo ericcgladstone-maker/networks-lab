@@ -348,7 +348,7 @@ export function buildMethodsAppendix(input = {}) {
   const net = input.network || null;
   const directed = net ? !!net.directed : !!s.directed;
   const out = [];
-  const sw = input.software || { name: 'Org Signal', version: '2' };
+  const sw = input.software || { name: 'Networks Lab', version: '2' };
   const attrLabel = k => (COMMUNITY_KEYS.has(k) ? 'the detected communities' : `\`${input.attributeLabels?.[k] || k}\``);
   const words = METRIC_WORDS(directed);
   const mword = m => words[m] || m;

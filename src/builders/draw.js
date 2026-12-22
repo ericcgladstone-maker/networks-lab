@@ -459,7 +459,7 @@ export function freeSpot(nodes, p, { r = 10, clearX = 56, clearY = 44, step = nu
 // ---- JSON import / export ------------------------------------------------------
 
 export function exportJSON(doc) {
-  return JSON.stringify({ format: 'org-signal-drawing', ...doc }, null, 2);
+  return JSON.stringify({ format: 'networks-lab-drawing', ...doc }, null, 2);
 }
 
 // Validate and normalise an untrusted object. Returns { doc, errors, warnings };

@@ -25,7 +25,7 @@ import { groundTruthJSON, readmeText } from './pack.js';
 import { RULE_LABEL } from '../actions.js';
 import { HowToRead } from '../components/common.js';
 
-const FORM_KEY = 'orgsignal.generate.form';
+const FORM_KEY = 'networkslab.generate.form';
 const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
 
 // ---- run state shared across mounts -----------------------------------------
@@ -127,7 +127,7 @@ export function GenerateView() {
   }, []);
   useEffect(() => { if (form) storage.set(FORM_KEY, form); }, [form]);
 
-  const head = html`<${ViewHeader} title="Generate" intro="Generate a synthetic social system with known structure and observe it through a selected communication medium. The resulting records can be analyzed directly in Org Signal or downloaded in the platform’s native export format. The settings specify the social context, communication medium, structural scenario, population size, observation period, message content, and portion of the system visible in the resulting export." />`;
+  const head = html`<${ViewHeader} title="Generate" intro="Generate a synthetic social system with known structure and observe it through a selected communication medium. The resulting records can be analyzed directly in Networks Lab or downloaded in the platform’s native export format. The settings specify the social context, communication medium, structural scenario, population size, observation period, message content, and portion of the system visible in the resulting export." />`;
   if (!state || !form) return html`<section class="ob ob-view">${head}<p class="ob-note" role="status">Loading the generator...</p></section>`;
   const { contexts, devFallback } = state;
   const opt = options(contexts, form);

@@ -106,7 +106,7 @@ function Item({ e }) {
 // caller's (h2 in Learn, h3 on the Data start page). `intro`: true for the
 // standard sentence, or the caller's own. `limit`: show only the first few,
 // with a control to show all (the Data landing page shows four).
-const INTRO = 'Published networks with source citations, substantive context, and reference results that can be reproduced in Org Signal.';
+const INTRO = 'Published networks with source citations, substantive context, and reference results that can be reproduced in Networks Lab.';
 export function ClassicList({ headingId = 'classic-h', level = 2, intro = true, limit = 0 } = {}) {
   const { list, error } = useClassicList();
   const [all, setAll] = useState(false);

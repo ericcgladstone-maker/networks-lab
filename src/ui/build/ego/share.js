@@ -12,8 +12,8 @@ import { surveyFromEgo, recombine, recombineNotes, recombinedDataset } from '../
 import { ShareLink, ResponsesIn, RecombineNotes } from '../sharing.js';
 import { HandOffBar, storage } from '../shared.js';
 
-export const SHARE_KEY = 'orgsignal.build.ego.share';
-const ROSTER_KEY = 'orgsignal.build.roster';
+export const SHARE_KEY = 'networkslab.build.ego.share';
+const ROSTER_KEY = 'networkslab.build.roster';
 
 export function newEgoShare() {
   return { mode: 'interview', id: null, createdAt: null, title: '', intro: '', useRoster: false, askTies: true, allowOthers: true, items: [] };

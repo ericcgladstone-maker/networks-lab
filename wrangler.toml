@@ -1,12 +1,12 @@
 # Cloudflare Workers Static Assets — asset-only, no Worker script.
 # Deploys ./_deploy, an allowlist copy of the app (tools/stage.sh). Never point this at ".".
 #   tools/stage.sh && npx wrangler deploy
-name = "orgsignal"
+name = "networkslab"
 compatibility_date = "2026-10-02"
 
 # Own domain (graystoneindustries.co is on this account). The workers.dev
 # address keeps working too.
-routes = [{ pattern = "orgsignal.graystoneindustries.co", custom_domain = true }]
+routes = [{ pattern = "networkslab.graystoneindustries.co", custom_domain = true }]
 
 [assets]
 directory = "./_deploy"

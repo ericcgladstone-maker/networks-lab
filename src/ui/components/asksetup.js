@@ -36,7 +36,7 @@ export function NoKey() {
   return html`<section class="section" aria-label="Language-model functions">
     <h2 class="section__title">Language-model functions</h2>
     <div class="prose small">
-      <p>An API key enables three language-model functions. Network calculations continue to come from the Org Signal analysis engine.</p>
+      <p>An API key enables three language-model functions. Network calculations continue to come from the Networks Lab analysis engine.</p>
       <ul class="can-list" style="margin-top:.6rem">
         <li><strong>Ask.</strong> Ask questions about the loaded network in ordinary language, beside the view you are working in. The model can request computed results from the analysis engine and must cite numerical claims to those results. Unsupported numerical claims are flagged.</li>
         <li><strong>Reports.</strong> Generate a written report for the whole network, a group attribute, or a selected person from a fixed set of computed results.</li>

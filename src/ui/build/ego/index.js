@@ -16,7 +16,7 @@ import { TiesStep } from './ties.js';
 import { ReviewStep } from './review.js';
 import { exampleSession, exampleById } from '../../../builders/examples.js';
 
-const KEY = 'orgsignal.build.ego.session';
+const KEY = 'networkslab.build.ego.session';
 
 function load() {
   const saved = storage.get(KEY, null);

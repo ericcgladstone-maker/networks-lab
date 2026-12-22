@@ -43,7 +43,7 @@ const TABS = [
   { id: 'paste', label: 'Paste ties', title: 'Paste a list of ties', lede: 'Enter or paste one tie per line. The preview shows how each line is parsed and flags lines that remain unparsed.', C: PasteTies },
 ];
 
-const TAB_KEY = 'orgsignal.build.tab';
+const TAB_KEY = 'networkslab.build.tab';
 
 export function BuildView({ tab: initialTab } = {}) {
   ensureBuildCss();

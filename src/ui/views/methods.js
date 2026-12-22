@@ -1,6 +1,6 @@
 // Methods and Export view: the deterministic methods appendix (no LLM),
 // network files for other tools, figures, a print-friendly summary report,
-// and saving or opening an Org Signal project file. Everything is produced
+// and saving or opening a Networks Lab project file. Everything is produced
 // on this device.
 
 import { isDeactivated } from '../lib/measures.js';
@@ -74,7 +74,7 @@ export function appendixInput(state) {
     beforeAfter: log.beforeAfter || [],
     diffusion: log.diffusion || [],
     content: Object.keys(content).length ? content : undefined,
-    software: { name: 'Org Signal', version: '2' },
+    software: { name: 'Networks Lab', version: '2' },
   };
 }
 
@@ -147,7 +147,7 @@ function Loaded({ ds }) {
         <button type="button" class="tlink tlink--down" onClick=${summary} disabled=${md === null}>Summary report (HTML, prints to PDF)</button>
         <a class="tlink tlink--arrow" href="#network" onClick=${e => { e.preventDefault(); store.actions.setView('network'); }}>The current network view as SVG or PNG</a>
       </div>
-      <p class="basis">Export a network figure or a summary report containing the data description, whole-network measures, analyses already run in Org Signal, and the methods appendix.</p>
+      <p class="basis">Export a network figure or a summary report containing the data description, whole-network measures, analyses already run in Networks Lab, and the methods appendix.</p>
       <p class="basis">The summary is generated deterministically from computed results and can be saved as HTML or printed to PDF.</p>
     </section>
     <${Project} />
@@ -247,7 +247,7 @@ export function staticNetworkSVG(ds, data, communities, metrics) {
 <g stroke="${t.edge}" stroke-opacity="${edgeA}" stroke-width="0.6">${lines.join('')}</g>
 <g>${circles.join('')}</g>
 <g fill="${t.text2}">${legend}</g>
-<text x="${W - pad}" y="${H - 14}" text-anchor="end" fill="${t.muted}">${esc(ds.meta.name)} · ${fmtInt(n)} people, ${fmtInt(data.src.length)} ties · node size: number of ties · Org Signal</text>
+<text x="${W - pad}" y="${H - 14}" text-anchor="end" fill="${t.muted}">${esc(ds.meta.name)} · ${fmtInt(n)} people, ${fmtInt(data.src.length)} ties · node size: number of ties · Networks Lab</text>
 </svg>`;
 }
 
@@ -256,7 +256,7 @@ function Project() {
   const ref = useRef(null);
   const [err, setErr] = useState(null);
   const [busy, setBusy] = useState(false);
-  const saveProject = () => save(projectText(state), `${fileBase(state.dataset, 'project')}.orgsignal.json`, 'application/json');
+  const saveProject = () => save(projectText(state), `${fileBase(state.dataset, 'project')}.networkslab.json`, 'application/json');
   const open = async (file) => {
     setErr(null); setBusy(true);
     try {
@@ -267,7 +267,7 @@ function Project() {
   const survey = (state.dataset?.meta?.sources || []).some(x => x.nominations?.respondents);
   return html`<section class="section" aria-labelledby="proj-h">
     <h2 id="proj-h" class="section__title" tabindex="-1">Project file</h2>
-    <p class="small text2">Save the current project to preserve the data and construction settings for later work in Org Signal. Opening it here or in Data restores the same network and measures.</p>
+    <p class="small text2">Save the current project to preserve the data and construction settings for later work in Networks Lab. Opening it here or in Data restores the same network and measures.</p>
     <p class="small text2" style="margin-bottom:.9rem">Loaded data and results are not kept in the browser after the tab closes; only Build drafts and an API key the user chooses to remember are stored locally. The project file contains the combined data after identity merges and joins, including message text and contact details, and requires the same care as the original exports.${survey ? ' For this survey it also keeps who named whom, so whoever opens it can see each person\'s nominations: share it only with people allowed to see the raw answers.' : ''}</p>
     <div class="tlinks">
       ${state.dataset && html`<button type="button" class="btn btn--primary" onClick=${saveProject}>Save project</button>`}

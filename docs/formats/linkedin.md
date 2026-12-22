@@ -129,7 +129,7 @@ Endorsement Date is `YYYY/MM/DD HH:MM:SS UTC` (verified). `Endor*er Public Url` 
 
 ---
 
-## 3. Mapping to the Org Signal model
+## 3. Mapping to the Networks Lab model
 
 | Internal | messages.csv | Connections.csv | Invitations / Endorsements |
 |---|---|---|---|

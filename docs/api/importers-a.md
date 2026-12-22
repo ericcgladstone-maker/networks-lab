@@ -75,7 +75,7 @@ toFileSet(input) / subsetFileSet(fs, rels) / rootedFileSet(fs, root)
 | `network-files` | GraphML, GEXF 1.2/1.3, GML, Pajek, UCINET DL, Gephi CSV, adjacency CSV, edge lists | full | 0.9 formats; 0.8 Gephi edges; 0.6 matrix; 0.55 edge-list CSV; 0.5 text edge list. Weak shapes drop to 0.3 when the folder holds other data files (platform exports). Network Canvas GraphML: 0.3 |
 | `network-canvas` | Network Canvas CSV sets and GraphML (single and merged) | ego | 0.95 |
 | `survey` | egor long (EgoWeb, openeddi), egor wide, Qualtrics, Google Forms | ego (name generators) or full (roster) | 0.85 / 0.7 / 0.85 / 0.75 |
-| `shared-survey` | Org Signal shared-survey response files (`.json`) and pasted response text blocks (`.txt`), plus the optional survey file; see `src/builders/share.js` and docs/api/ui-build.md | full (roster survey, ego interviews against a roster) or ego (plain ego interviews) | 0.97 |
+| `shared-survey` | Networks Lab shared-survey response files (`.json`) and pasted response text blocks (`.txt`), plus the optional survey file; see `src/builders/share.js` and docs/api/ui-build.md | full (roster survey, ego interviews against a roster) or ego (plain ego interviews) | 0.97 |
 | `tabular` | Any CSV/TSV with a column mapping; XLSX detected and explained | full (option) | 0.2 (0.5 workbook) |
 
 ### Options

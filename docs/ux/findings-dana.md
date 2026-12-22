@@ -4,7 +4,7 @@ I ran all 10 tasks as Dana, but `findings-dana.md` was not written: the harness 
 
 **Where things are:**
 - Screenshots: `SCRATCH/ux/dana/shots/`
-- Downloads (GEXF, GraphML, nodes and metrics CSV, `methods-appendix.md`, `org-signal-summary.html`): `SCRATCH/ux/dana/downloads/`
+- Downloads (GEXF, GraphML, nodes and metrics CSV, `methods-appendix.md`, `networks-lab-summary.html`): `SCRATCH/ux/dana/downloads/`
 - Step scripts: `SCRATCH/ux/dana/s*.js`
 
 ## Top 10 findings

@@ -12,7 +12,7 @@ import { importRosterResponses } from '../service.js';
 import { Matrix, PairEntry } from './Matrix.js';
 import { PeopleEditor } from './People.js';
 
-const KEY = 'orgsignal.build.roster';
+const KEY = 'networkslab.build.roster';
 const STEPS = [
   { id: 'roster', label: 'Roster' },
   { id: 'relations', label: 'Relations' },

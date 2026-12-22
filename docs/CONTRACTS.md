@@ -1,6 +1,6 @@
-# Org Signal v2 — architecture and contracts
+# Networks Lab v2 — architecture and contracts
 
-Org Signal turns raw relational traces (exports, surveys, hand-drawn networks, synthetic worlds) into a network you can defend, then measures and explains it. It is a working research instrument, not a demo. Everything here is binding for anyone writing code in `app/`.
+Networks Lab turns raw relational traces (exports, surveys, hand-drawn networks, synthetic worlds) into a network you can defend, then measures and explains it. It is a working research instrument, not a demo. Everything here is binding for anyone writing code in `app/`.
 
 ## Principles
 

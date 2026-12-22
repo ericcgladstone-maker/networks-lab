@@ -16,7 +16,7 @@ The 98 screenshots (`.png`) are in `/private/tmp/claude-501/-Users-ericgladstone
 
 ---
 
-# Org Signal v2 usability test: persona "Sam" (curious journalist, personal exports)
+# Networks Lab v2 usability test: persona "Sam" (curious journalist, personal exports)
 
 Screenshots are in `sam/shots/` (relative to this file). Scripts and logs are in `sam/` (`console.log`). Tested `app/` via `node tools/serve.mjs . 8822` in headless Chromium at 1440x900 and 390x844 on 2026-10-02.
 

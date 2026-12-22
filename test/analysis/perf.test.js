@@ -1,6 +1,6 @@
 // Performance check (CONTRACTS scale target): 5,000 people, ~50,000 ties.
 // Node metrics with exact betweenness (both weightings) through the engine,
-// which must report progress while it works. Skip with ORG_SIGNAL_SKIP_PERF=1.
+// which must report progress while it works. Skip with NETWORKS_LAB_SKIP_PERF=1.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +8,7 @@ import { createEngine } from '../../src/analysis/engine.js';
 import { DatasetBuilder, VIEWS } from '../../src/core/model.js';
 import { createRng } from '../../src/analysis/rng.js';
 
-const skip = process.env.ORG_SIGNAL_SKIP_PERF === '1';
+const skip = process.env.NETWORKS_LAB_SKIP_PERF === '1';
 
 function bigDataset(n = 5000, events = 60000, seed = 42) {
   const rng = createRng(seed);

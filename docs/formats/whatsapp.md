@@ -150,7 +150,7 @@ WhatsR ships a CSV of ~50 regex indicators per (language × OS) for EN and DE (`
 
 ---
 
-## 4. Mapping to the Org Signal model
+## 4. Mapping to the Networks Lab model
 
 | Internal field | Source | Notes |
 |---|---|---|

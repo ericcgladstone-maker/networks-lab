@@ -1,4 +1,4 @@
-# Jordan (Networks 101) on Org Signal v2: A5, A6 and A10
+# Jordan (Networks 101) on Networks Lab v2: A5, A6 and A10
 
 **Bottom line:** the app's numbers are right. Every betweenness value matched my networkx recompute exactly, and every recovery-check verdict held up. The trouble is reading them. A rushed Jordan would submit something wrong or overstated on all three assignments, and the most serious case is A10. There, the app's own headline points to the wrong conclusion, and nothing on screen corrects it.
 

@@ -4,7 +4,7 @@
 //
 //   node tools/datasets/build.mjs --raw <raw-dir> [--bundle id,id,...]
 //
-// Writes, for each dataset, an Org Signal Dataset (toJSON from
+// Writes, for each dataset, a Networks Lab Dataset (toJSON from
 // src/core/model.js; gzip when large) and the manifest data/classic/index.json.
 // Bundled datasets go to data/classic/ (shipped by tools/stage.sh); all are
 // bundled since 2026-10-03. One removed from BUNDLED goes to

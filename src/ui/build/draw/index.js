@@ -19,8 +19,8 @@ import { TableEditor } from './table.js';
 import { HelpOverlay } from './help.js';
 import { EXAMPLES, exampleById, exampleDoc } from './example.js';
 
-const DRAFT_KEY = 'orgsignal.build.draw.draft';
-const SETTINGS_KEY = 'orgsignal.build.draw.settings';
+const DRAFT_KEY = 'networkslab.build.draw.draft';
+const SETTINGS_KEY = 'networkslab.build.draw.settings';
 const ANIM_MS = 400;
 const MODES = [['select', 'Select', 'V'], ['node', 'Add person', 'B'], ['edge', 'Connect', 'C'], ['pan', 'Pan', 'H']];
 

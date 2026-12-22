@@ -55,7 +55,7 @@ export function exportGEXF(ds, net, opts = {}) {
   const out = [];
   out.push('<?xml version="1.0" encoding="UTF-8"?>');
   out.push('<gexf xmlns="http://www.gexf.net/1.2draft" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.gexf.net/1.2draft http://www.gexf.net/1.2draft/gexf.xsd" version="1.2">');
-  out.push(`  <meta lastmodifieddate="${today}"><creator>Org Signal</creator></meta>`);
+  out.push(`  <meta lastmodifieddate="${today}"><creator>Networks Lab</creator></meta>`);
   const tf = opts.timeformat === 'date' ? 'date' : 'dateTime';
   const fmtT = tf === 'date' ? ms => new Date(ms).toISOString().slice(0, 10) : isoUTC;
   out.push(`  <graph mode="${dynamic ? 'dynamic' : 'static'}" defaultedgetype="${net.directed ? 'directed' : 'undirected'}"${dynamic ? ` timeformat="${tf}"` : ''}>`);

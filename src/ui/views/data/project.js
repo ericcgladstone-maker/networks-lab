@@ -1,4 +1,4 @@
-// Org Signal project files: saving one, recognizing one wherever it is
+// Networks Lab project files: saving one, recognizing one wherever it is
 // dropped (Data or Methods & Export, C9), and opening it. A project holds the
 // combined dataset and the construction settings; for a roster survey the
 // dataset also keeps who named whom, so it can be recombined with another
@@ -8,13 +8,14 @@ import { store } from '../../store.js';
 import { toJSON, fromJSON, MODEL_VERSION } from '../../../core/model.js';
 import { pathOf, blobOf } from './io.js';
 
-const MARK = /"format"\s*:\s*"org-signal-project"/;
+// 'org-signal-project' is the mark on projects saved before the 2026-12-21 rename; they still open.
+const MARK = /"format"\s*:\s*"(?:networks-lab|org-signal)-project"/;
 
 // The project file's text: a small head, then the dataset, so the head can be
 // sniffed from the first bytes.
 export function projectText(state) {
   const ds = state.dataset;
-  const head = JSON.stringify({ format: 'org-signal-project', version: 1, modelVersion: MODEL_VERSION, savedAt: new Date().toISOString(), name: ds.meta.name, settings: state.settings });
+  const head = JSON.stringify({ format: 'networks-lab-project', version: 1, modelVersion: MODEL_VERSION, savedAt: new Date().toISOString(), name: ds.meta.name, settings: state.settings });
   return `${head.slice(0, -1)},"dataset":${toJSON(ds)}}`;
 }
 
@@ -30,9 +31,9 @@ export async function isProjectInput(input) {
 // Read and check a project file (File or Blob) -> the parsed project.
 export async function readProject(file) {
   let obj;
-  try { obj = fromJSON(await blobOf(file).text()); } catch { throw new Error('This file is not valid JSON, so it is not an Org Signal project file.'); }
-  if (obj?.format !== 'org-signal-project' || !obj.dataset?.nodes) throw new Error('This is not an Org Signal project file.');
-  if (obj.modelVersion > MODEL_VERSION) throw new Error(`This project was saved by a newer version of Org Signal (data model ${obj.modelVersion}).`);
+  try { obj = fromJSON(await blobOf(file).text()); } catch { throw new Error('This file is not valid JSON, so it is not a Networks Lab project file.'); }
+  if (!['networks-lab-project', 'org-signal-project'].includes(obj?.format) || !obj.dataset?.nodes) throw new Error('This is not a Networks Lab project file.');
+  if (obj.modelVersion > MODEL_VERSION) throw new Error(`This project was saved by a newer version of Networks Lab (data model ${obj.modelVersion}).`);
   return obj;
 }
 

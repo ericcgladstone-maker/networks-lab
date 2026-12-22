@@ -1,5 +1,5 @@
 // Shared-survey responses: the files (or pasted text blocks) respondents
-// send back from an Org Signal share link, recombined into one network.
+// send back from a Networks Lab share link, recombined into one network.
 //
 // Formats are defined in src/builders/share.js (ours, so nothing here is
 // guessed). A drop may hold any number of response files (.json), text files
@@ -40,7 +40,7 @@ async function detect(fs) {
   if (!responses) return { score: 0, reason: '' };
   return {
     score: 0.97,
-    reason: `${responses} Org Signal survey ${responses === 1 ? 'response' : 'responses'}${hits.length > responses ? ' and the survey file' : ''}`,
+    reason: `${responses} Networks Lab survey ${responses === 1 ? 'response' : 'responses'}${hits.length > responses ? ' and the survey file' : ''}`,
     files: hits.map(h => h.rel),
   };
 }
@@ -62,7 +62,7 @@ async function importResponses(fs, { builder, options = {}, progress = () => {},
   if (!result.survey) {
     builder.beginSource({ format: 'shared-survey', family: 'survey', medium: 'survey', view: 'full', context: 'survey', fileNames: files.map(f => f.rel) });
     for (const x of result.invalid) builder.warn('survey-invalid', `${x.file || 'A file'} could not be used: ${x.reason}.`);
-    throw new Error(result.invalid.length ? `No usable response: ${result.invalid.map(x => `${x.file || 'a file'} (${x.reason})`).join('; ')}.` : 'No Org Signal survey responses found.');
+    throw new Error(result.invalid.length ? `No usable response: ${result.invalid.map(x => `${x.file || 'a file'} (${x.reason})`).join('; ')}.` : 'No Networks Lab survey responses found.');
   }
   const mergeRule = MERGE_RULES.some(m => m.id === options.mergeRule) ? options.mergeRule : null;
   const first = builder.sources.length;

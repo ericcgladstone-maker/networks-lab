@@ -2,7 +2,7 @@
 // driving the deployed app in Chrome: Analyst question, a report, and a
 // 20-message content-coding run per provider. Costs a few cents per run.
 //
-//   ORG_SIGNAL_KEYS_ENV=/path/to/.env node test/live/ask-live.mjs <out-dir> [base-url] [providers]
+//   NETWORKS_LAB_KEYS_ENV=/path/to/.env node test/live/ask-live.mjs <out-dir> [base-url] [providers]
 //
 // The .env holds ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY. Keys are
 // read into memory only, typed into the app (not remembered), and scrubbed
@@ -13,11 +13,11 @@
 import fs from 'node:fs';
 import os from 'node:os';
 const { default: puppeteer } = await import(process.env.PUPPETEER || '/Users/ericgladstone/My Drive (eric.c.gladstone@gmail.com)/Projects/Graystone Industries/site/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js');
-const ENV = process.env.ORG_SIGNAL_KEYS_ENV;
-if (!ENV || !process.argv[2]) { console.error('usage: ORG_SIGNAL_KEYS_ENV=/path/.env node test/live/ask-live.mjs <out-dir> [base-url] [providers]'); process.exit(1); }
+const ENV = process.env.NETWORKS_LAB_KEYS_ENV;
+if (!ENV || !process.argv[2]) { console.error('usage: NETWORKS_LAB_KEYS_ENV=/path/.env node test/live/ask-live.mjs <out-dir> [base-url] [providers]'); process.exit(1); }
 const env = Object.fromEntries(fs.readFileSync(ENV, 'utf8').split('\n').map(l => l.match(/^\s*([A-Z_]+)\s*=\s*"?([^"\n]*)"?/)).filter(Boolean).map(m => [m[1], m[2].trim()]));
 const KEYS = { anthropic: env.ANTHROPIC_API_KEY, openai: env.OPENAI_API_KEY, gemini: env.GEMINI_API_KEY };
-const OUT = process.argv[2]; const BASE = process.argv[3] || 'https://orgsignal.graystoneindustries.co';
+const OUT = process.argv[2]; const BASE = process.argv[3] || 'https://networkslab.graystoneindustries.co';
 const only = (process.argv[4] || 'anthropic,openai,gemini').split(',');
 const CHROME = process.env.CHROME || `${os.homedir()}/Library/Caches/ms-playwright/chromium-1243/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
 const sleep = ms => new Promise(r => setTimeout(r, ms));

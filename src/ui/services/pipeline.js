@@ -77,7 +77,7 @@ export async function importInput(input, { onProgress, signal } = {}) {
 
 export async function importReport(ds) {
   const fn = await real('../../core/report.js', ['importReport', 'buildReport']);
-  try { return fn ? fn(ds) : null; } catch (e) { console.warn('[org-signal] import report failed', e); return null; }
+  try { return fn ? fn(ds) : null; } catch (e) { console.warn('[networks-lab] import report failed', e); return null; }
 }
 
 export async function suggestMatches(ds) {

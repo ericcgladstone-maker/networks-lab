@@ -12,7 +12,7 @@ import { useState, useEffect } from '../../vendor/preact.js';
 // glosses. On for a first visit; the reader's choice is kept in localStorage
 // (as are Build drafts and the Generate form, in their own modules). Storage can be missing or throw (private windows,
 // blocked site data, Node tests), so every access is guarded.
-const EXPLAIN_KEY = 'orgsignal.explain';
+const EXPLAIN_KEY = 'networkslab.explain';
 export function readExplainPref() {
   try {
     const v = globalThis.localStorage?.getItem(EXPLAIN_KEY);

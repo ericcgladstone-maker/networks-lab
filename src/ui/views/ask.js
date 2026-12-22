@@ -29,7 +29,7 @@ export function AskView() {
   const ds = useStore(s => s.dataset);
   return html`<div class="view view--col">
     <${ViewHead} title="Reports" intro="Reports are written by a language model, with a user-supplied Anthropic, OpenAI, or Gemini API key, from a fixed set of computed results for the whole network, a group attribute, or one person. Numerical claims are checked against those results. To ask questions about the network, use Ask, the button at the bottom right of the Network, People, Groups, Content and Time views. Content coding is in the Content view." />
-    ${providers === null ? html`<${Loading}>Loading providers</${Loading}>` : !providers.length ? html`<${Unavailable}>The LLM layer (src/llm) is not available in this build. Everything else in Org Signal works without it.</${Unavailable}>` : html`
+    ${providers === null ? html`<${Loading}>Loading providers</${Loading}>` : !providers.length ? html`<${Unavailable}>The LLM layer (src/llm) is not available in this build. Everything else in Networks Lab works without it.</${Unavailable}>` : html`
       <${ProviderSettings} providers=${providers} provider=${provider} keyState=${keyState} onKeyChange=${() => refreshKey()} />
       ${!keyState.has ? html`<${NoKey} />` : !ds ? html`<p class="text2" style="margin-top:1rem">Load data first; reports are written about the loaded network.</p>` : html`
         <section class="section" aria-labelledby="rep-h"><h2 id="rep-h" class="section__title">Write a report</h2>

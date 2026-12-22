@@ -1,9 +1,9 @@
-// Cross-browser smoke test for Org Signal (WebKit, Firefox, Chromium).
+// Cross-browser smoke test for Networks Lab (WebKit, Firefox, Chromium).
 //
 //   node test/cross-browser/smoke.mjs --browser webkit|firefox|chromium --url <base>
 //        [--sizes desktop,phone] [--only 1,2,7] [--headed] [--out <dir>]
 //
-//   e.g. node test/cross-browser/smoke.mjs --browser webkit --url https://orgsignal.graystoneindustries.co
+//   e.g. node test/cross-browser/smoke.mjs --browser webkit --url https://networkslab.graystoneindustries.co
 //        node tools/serve.mjs . 8823 &   node test/cross-browser/smoke.mjs --browser firefox --url http://localhost:8823
 //
 // Drives the real app (no harness) through eleven flows at 1440x900 and
@@ -41,7 +41,7 @@ for (let i = 0; i < argv.length; i++) {
   else args[k] = true;
 }
 const BROWSER = args.browser || 'webkit';
-const BASE = String(args.url || 'https://orgsignal.graystoneindustries.co').replace(/\/+$/, '');
+const BASE = String(args.url || 'https://networkslab.graystoneindustries.co').replace(/\/+$/, '');
 const SIZES = String(args.sizes || 'desktop,phone').split(',');
 const ONLY = args.only ? new Set(String(args.only).split(',').map(Number)) : null;
 const OUT = path.join(args.out || DEFAULT_OUT, BROWSER);
@@ -874,7 +874,7 @@ const FLOWS = [
       await target.click();
       const after = await T.page.locator('.explain-switch').first().getAttribute('aria-pressed');
       assert(before !== after, `aria-pressed stayed ${before}`);
-      const stored = await T.page.evaluate(() => { try { return localStorage.getItem('orgsignal.explain'); } catch (e) { return 'throws: ' + e.message; } });
+      const stored = await T.page.evaluate(() => { try { return localStorage.getItem('networkslab.explain'); } catch (e) { return 'throws: ' + e.message; } });
       await T.page.reload({ waitUntil: 'load' });
       await T.page.waitForSelector('.explain-switch', { state: 'attached', timeout: 20000 });
       const reloaded = await T.page.locator('.explain-switch').first().getAttribute('aria-pressed');

@@ -1,6 +1,6 @@
 I couldn't write `SCRATCH/ux/findings-access.md`: the harness blocks subagents from writing report files. The full findings are below instead, ready to save under that name. Everything else is in `SCRATCH/ux/access/`: screenshots in `shots/`, the test scripts (`*.mjs`), the error-test files in `errfiles/`, and raw data (`contrast.json`, `sr-summary.json`, `ax-*.json`, `perf-5k.json`, `perf-50k.json`). SCRATCH is `/private/tmp/claude-501/-Users-ericgladstone-My-Drive--eric-c-gladstone-gmail-com--Projects-Software-Org-Signal/28c7544b-bf65-4ca4-99cc-4f4f74736ee5/scratchpad`. No app code was changed.
 
-# Org Signal v2: accessibility, mobile and performance findings
+# Networks Lab v2: accessibility, mobile and performance findings
 
 ## Summary
 The basics are strong:
@@ -94,7 +94,7 @@ There are 0 blockers, 7 major, 13 minor and 6 polish findings.
 **A15 Minor, Content and Data: tabs ignore arrow keys.**
 - They are marked up as tabs, but arrow keys do nothing and every tab is a separate Tab stop.
 
-**A16 Minor:** the page title is "Org Signal" on every view (WCAG 2.4.2).
+**A16 Minor:** the page title is "Networks Lab" on every view (WCAG 2.4.2).
 
 **A17 Minor, Network, People and Data: side-panel sections aren't headings.**
 - "Whole network", "Colour", "Show ties", "Profile", "Measures" and "Evidence for this tie" are styled paragraphs. Network and People have only an `h1`.

@@ -1,13 +1,13 @@
 # Networks 101: assignment set for usability simulation
 
-A plausible first course in social network analysis taught with Org Signal. Each assignment is written the way an instructor would hand it out, with what a correct answer contains, so simulated students can be checked for both usability and correctness. Students have no prior network vocabulary unless an earlier assignment taught it.
+A plausible first course in social network analysis taught with Networks Lab. Each assignment is written the way an instructor would hand it out, with what a correct answer contains, so simulated students can be checked for both usability and correctness. Students have no prior network vocabulary unless an earlier assignment taught it.
 
 ## A1. Your first network (week 1)
 Draw the network of 8 characters from a short story you know (or invent one): who talks to whom. Add a name for everyone. Then find (a) the person with the most ties, (b) the person who connects two groups, (c) how many ties the network has. Submit a screenshot and the three answers.
 *Correct answer contains:* a drawn network with 8 labeled people; degree read from the People view; a bridge identified from betweenness (or by eye, then checked with betweenness); tie count from the Network header.
 
 ## A2. Measures by hand vs by machine (week 2)
-Draw a 6-person path (A-B-C-D-E-F) and a 6-person star. Compute degree, betweenness and closeness by hand for both, then check against Org Signal. Explain any difference (normalization!).
+Draw a 6-person path (A-B-C-D-E-F) and a 6-person star. Compute degree, betweenness and closeness by hand for both, then check against Networks Lab. Explain any difference (normalization!).
 *Correct answer contains:* hand values; app values; recognition that the app normalizes betweenness by (n-1)(n-2) and uses harmonic closeness; the star center has betweenness 1 (normalized).
 
 ## A3. Your ego network (week 3)

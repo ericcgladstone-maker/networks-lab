@@ -84,14 +84,14 @@ Tokens live in `assets/theme.css` (type, frame, site colors) and the data palett
 | `announce(text)` | Speak through the shell's permanent polite live region (`#announcer`). Jobs announce start, quarter marks, phase changes (at most every 2.5 s) and the end on their own. |
 | `focus(target, { fallback, scroll })` | After an action, move focus to a selector or element once the view has re-rendered; falls back to the view heading. The shell also moves focus to the heading whenever the focused control is removed and focus would drop to the page body. |
 | `startOver()` | Clear everything loaded in this tab (dataset, network, results, `generated`, notices), remount the views and return to Data. The masthead's "Clear loaded data" asks first. Builders say "New ..." for their own drafts. |
-| `setExplain(on)` | The Interpretive notes switch: sets `store.explain` and keeps the choice in localStorage (`orgsignal.explain`, wrapped in try/catch; default on). Build drafts, the Generate form and an opted-in API key are kept there too (`docs/api/ui-build.md`). |
+| `setExplain(on)` | The Interpretive notes switch: sets `store.explain` and keeps the choice in localStorage (`networkslab.explain`, wrapped in try/catch; default on). Build drafts, the Generate form and an opted-in API key are kept there too (`docs/api/ui-build.md`). |
 | `loadSample()` | Load the sample organization (the Data view's `SAMPLE_SPEC` through Generate's `generateAndAnalyze`, with its recovery check). Returns to the view it was called from (Generate hands off to Network). Resolves `true` when loaded. Use it for every "explore the sample" link. |
 | `runJob(label, fn(signal, progress))` | Status-bar entry with progress and a Cancel button that aborts `signal`. |
 | `openDrawer()` / `closeDrawer()` | Construction settings drawer. |
 
 Respondent mode: when the address is `#survey=1.<data>` (a share link) or `#respond` (a survey file), `boot()` mounts `src/ui/build/respond/index.js` instead of the shell: no navigation, actions, engine or leave warning, only the survey (docs/api/ui-build.md, Shared surveys). A survey link pasted into a running tab reloads into that mode.
 
-Shell behavior: the masthead shows "Analyzing: <short name>" with "Clear loaded data" whenever data is loaded (a row under the bar below 1280px, with `--header-h` growing to match); leaving or reloading the page with data loaded asks first (`beforeunload`); `document.title` is "<View> · <dataset> · Org Signal".
+Shell behavior: the masthead shows "Analyzing: <short name>" with "Clear loaded data" whenever data is loaded (a row under the bar below 1280px, with `--header-h` growing to match); leaving or reloading the page with data loaded asks first (`beforeunload`); `document.title` is "<View> · <dataset> · Networks Lab".
 
 `VIEWS` (actions.js) entries are `{ id, label, group, desc, purpose?, shows? }`: `desc` is the one line under each link in the phone menu and the link title on desktop; `purpose` (a statement of what the view reports, never a question: copy audit 2026-10-04) and `shows` (2-3 things) feed `NeedsData`. `parseHash(hash) -> { view, key }`. Content and Time links stay live but show a muted "no text" / "no dates" when the loaded data cannot feed them.
 

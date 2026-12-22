@@ -396,7 +396,7 @@ function TopStability({ ds, metric, label, result, n, values, fmt, net, left }) 
     </ol>
     <p class="basis">Rank 1 at the left, ${fmtInt(maxRank)} at the right; the line is the range of ranks in 95% of ${fmtInt(result.reps)} resamples of the events (each rebuilt with the same settings), out of ${plural(n, 'person', 'people')}. ${resamplingCaveat(metric, sum.allPoint)} The range and "In top ${result.top ?? TOP}" columns are in the table.</p>
     <${HowToRead}
-      means="Org Signal repeatedly resamples the observed events, rebuilds the network using the same construction settings, and recalculates the ranking. The resulting intervals show how much a person’s rank changes under this form of sampling variation."
+      means="Networks Lab repeatedly resamples the observed events, rebuilds the network using the same construction settings, and recalculates the ranking. The resulting intervals show how much a person’s rank changes under this form of sampling variation."
       scale="Narrow intervals indicate that the ordering is stable across resamples. Wider intervals indicate that several rank positions are consistent with the observed events."
       example=${sum.top.length ? `${nodeLabel(ds, sum.top[0].node)}: ${stabilityReading(sum.top[0], k).text.replace(/^Settled: /, '').toLowerCase()}.` : null}
       mistake="These intervals address variation in the observed events. Missing actors, unobserved ties, measurement error in the source, and structural change during the observation period remain outside the resampling procedure." />

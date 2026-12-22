@@ -31,7 +31,7 @@ const PARTS = [
 let pendingPart = null;
 export function showLearnPart(id) {
   pendingPart = id;
-  window.dispatchEvent(new CustomEvent('orgsignal:learn-part', { detail: id }));
+  window.dispatchEvent(new CustomEvent('networkslab:learn-part', { detail: id }));
 }
 
 // Every glossary key appears once: in its section, or under "More measures".
@@ -112,8 +112,8 @@ export function LearnView() {
   const [part, setPart] = useState(() => { const p = pendingPart; pendingPart = null; return p || 'tasks'; });
   useEffect(() => {
     const on = e => { pendingPart = null; setPart(e.detail); };
-    window.addEventListener('orgsignal:learn-part', on);
-    return () => window.removeEventListener('orgsignal:learn-part', on);
+    window.addEventListener('networkslab:learn-part', on);
+    return () => window.removeEventListener('networkslab:learn-part', on);
   }, []);
   const sections = useMemo(allSections, []);
   const key = learnKey && (GLOSSARY[learnKey] ? learnKey : GLOSSARY_ALIASES[learnKey]);
@@ -139,7 +139,7 @@ export function LearnView() {
   }, [key]);
   const count = shown.reduce((a, s) => a + s.keys.length, 0);
   return html`<div class="view learn">
-    <${ViewHead} title="Learn" purpose=${false} intro="Definitions, interpretation, worked examples, and limitations for the measures used throughout Org Signal." />
+    <${ViewHead} title="Learn" purpose=${false} intro="Definitions, interpretation, worked examples, and limitations for the measures used throughout Networks Lab." />
     <div class="learn__tabs">
       <${Tabs} tabs=${PARTS} value=${part} onChange=${setPart} label="Learn" />
       <p class="small text2 learn__explain">Interpretive notes: ${explain ? 'on' : 'off'}. When on, an Interpretation note appears under the numbers in every view. <button type="button" class="tlink tlink--quiet" onClick=${() => store.actions.setExplain(!explain)}>Turn ${explain ? 'off' : 'on'}</button></p>

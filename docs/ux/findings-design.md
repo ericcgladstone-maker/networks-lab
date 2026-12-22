@@ -23,7 +23,7 @@ To retake them, run `site.mjs`, `app.mjs`, `app2.mjs` and `sbs.mjs` in `ux/desig
 
 ---
 
-# Org Signal v2: visual design audit against graystoneindustries.co
+# Networks Lab v2: visual design audit against graystoneindustries.co
 
 ## Verdict
 

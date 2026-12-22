@@ -1,4 +1,4 @@
-// Org Signal analysis engine: pure functions. See docs/api/analysis.md.
+// Networks Lab analysis engine: pure functions. See docs/api/analysis.md.
 //
 // Everything here runs in Node 24 or a Web Worker without a DOM. The engine
 // (engine.js) runs these in a worker and keeps the dataset and the current

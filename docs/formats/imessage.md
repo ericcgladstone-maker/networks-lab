@@ -134,7 +134,7 @@ The HTML format carries the same data in markup and is harder to parse. Prefer T
 
 ---
 
-## 4. Mapping to the Org Signal model
+## 4. Mapping to the Networks Lab model
 
 | Internal | chat.db | imessage-exporter TXT |
 |---|---|---|

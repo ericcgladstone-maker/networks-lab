@@ -15,14 +15,14 @@
 // LINK_LIMIT (very large rosters), the same definition goes in a survey file
 // the respondent opens in the app instead.
 //
-// Survey definition (format 'orgsignal-survey', version 1):
+// Survey definition (format 'networkslab-survey', version 1):
 //   { format, version, id, kind: 'roster' | 'ego', title, intro, createdAt,
 //     people: [{ id, label }],                         roster (names only, never attributes)
 //     relations: [{ id, name, question, scale, max, fields }],      kind 'roster'
 //     combine: 'union' | 'intersection' | 'respondent',             kind 'roster'
 //     ego: { generators, interpreters, tieFields, askTies, allowOthers } }  kind 'ego'
 //
-// Response (format 'orgsignal-response', version 1):
+// Response (format 'networkslab-response', version 1):
 //   { format, version,
 //     survey: { id, kind, title, hash },          hash = crc32 of the definition answered
 //     respondent: { personId | null, label },
@@ -46,15 +46,21 @@ import { writeRoster, MERGE_RULES, listNames } from './roster.js';
 import { writeEgoSession, newSession, tieList, varName } from './ego.js';
 import { declareTieFields, cleanTieValues, describeTieValues } from './tiefields.js';
 
-export const SURVEY_FORMAT = 'orgsignal-survey';
-export const RESPONSE_FORMAT = 'orgsignal-response';
+export const SURVEY_FORMAT = 'networkslab-survey';
+export const RESPONSE_FORMAT = 'networkslab-response';
 export const SHARE_VERSION = 1;
 // Links longer than this are unreliable in email clients, chat apps and some
 // browsers' address bars; past it the survey file is offered instead.
 export const LINK_LIMIT = 8000;
 export const FRAGMENT_KEY = 'survey';
-const ARMOR_BEGIN = '-----BEGIN ORG SIGNAL RESPONSE-----';
-const ARMOR_END = '-----END ORG SIGNAL RESPONSE-----';
+const ARMOR_BEGIN = '-----BEGIN NETWORKS LAB RESPONSE-----';
+const ARMOR_END = '-----END NETWORKS LAB RESPONSE-----';
+// Surveys, links and responses made before the 2026-12-21 rename carry the earlier marks.
+// They are still read; nothing new is written with them.
+const EARLIER_SURVEY = 'orgsignal-survey', EARLIER_RESPONSE = 'orgsignal-response';
+const EARLIER_ARMOR = '-----BEGIN ORG SIGNAL RESPONSE-----';
+const isSurveyFormat = f => f === SURVEY_FORMAT || f === EARLIER_SURVEY;
+const isResponseFormat = f => f === RESPONSE_FORMAT || f === EARLIER_RESPONSE;
 
 // ---- encoding ------------------------------------------------------------------
 
@@ -150,8 +156,8 @@ export function surveyFromEgo(session, { title, intro = '', id, createdAt, roste
 
 // Check a parsed definition; returns it (normalised) or throws with a reason.
 export function validateSurvey(def) {
-  if (!def || typeof def !== 'object' || def.format !== SURVEY_FORMAT) throw new Error('This is not an Org Signal survey.');
-  if ((def.version ?? 1) > SHARE_VERSION) throw new Error('This survey was made by a newer version of Org Signal. Ask the organizer for a link from the current version.');
+  if (!def || typeof def !== 'object' || !isSurveyFormat(def.format)) throw new Error('This is not a Networks Lab survey.');
+  if ((def.version ?? 1) > SHARE_VERSION) throw new Error('This survey was made by a newer version of Networks Lab. Ask the organizer for a link from the current version.');
   if (!def.id || !['roster', 'ego'].includes(def.kind)) throw new Error('The survey is incomplete.');
   def.people = Array.isArray(def.people) ? def.people : [];
   if (def.kind === 'roster') {
@@ -172,7 +178,7 @@ export function encodeSurvey(def) { return `${SHARE_VERSION}.${pack(def)}`; }
 export function decodeSurvey(fragmentValue) {
   const m = /^(\d+)\.(.+)$/.exec(String(fragmentValue || '').trim());
   if (!m) throw new Error('The survey link is incomplete.');
-  if (Number(m[1]) > SHARE_VERSION) throw new Error('This survey link was made by a newer version of Org Signal.');
+  if (Number(m[1]) > SHARE_VERSION) throw new Error('This survey link was made by a newer version of Networks Lab.');
   return validateSurvey(unpack(m[2]));
 }
 
@@ -194,7 +200,7 @@ export function surveyFileText(def) { return JSON.stringify(def, null, 1); }
 
 export function parseSurveyFile(text) {
   let o;
-  try { o = JSON.parse(String(text).replace(/^﻿/, '')); } catch { throw new Error('This file is not an Org Signal survey file.'); }
+  try { o = JSON.parse(String(text).replace(/^﻿/, '')); } catch { throw new Error('This file is not a Networks Lab survey file.'); }
   return validateSurvey(o);
 }
 
@@ -299,8 +305,8 @@ const oneLine = s => String(s).replace(/[\r\n]+/g, ' ').slice(0, 120);
 
 // Verify a parsed response: format and checksum. Returns { ok, reason }.
 export function verifyResponse(r) {
-  if (!r || typeof r !== 'object' || r.format !== RESPONSE_FORMAT) return { ok: false, reason: 'not an Org Signal response' };
-  if ((r.version ?? 1) > SHARE_VERSION) return { ok: false, reason: 'made by a newer version of Org Signal' };
+  if (!r || typeof r !== 'object' || !isResponseFormat(r.format)) return { ok: false, reason: 'not a Networks Lab response' };
+  if ((r.version ?? 1) > SHARE_VERSION) return { ok: false, reason: 'made by a newer version of Networks Lab' };
   if (!r.survey?.id || !r.respondent?.label || !r.answers) return { ok: false, reason: 'incomplete' };
   const { checksum, ...rest } = r;
   if (!checksum || checksum !== 'crc32:' + crc32(canonicalJSON(rest))) return { ok: false, reason: 'its checksum does not match (the file was changed or damaged)' };
@@ -318,12 +324,12 @@ export function parseResponses(text, { file = null } = {}) {
   if (trimmed.startsWith('{')) {
     let o;
     try { o = JSON.parse(trimmed); } catch { out.errors.push({ file, reason: 'not valid JSON' }); return out; }
-    if (o?.format === SURVEY_FORMAT) { try { out.surveys.push(validateSurvey(o)); } catch (e) { out.errors.push({ file, reason: e.message }); } return out; }
+    if (isSurveyFormat(o?.format)) { try { out.surveys.push(validateSurvey(o)); } catch (e) { out.errors.push({ file, reason: e.message }); } return out; }
     const v = verifyResponse(o);
     out.responses.push({ response: o, ok: v.ok, reason: v.reason, file });
     return out;
   }
-  const re = new RegExp(`${escapeRe(ARMOR_BEGIN)}([\\s\\S]*?)${escapeRe(ARMOR_END)}`, 'g');
+  const re = /-----BEGIN (?:NETWORKS LAB|ORG SIGNAL) RESPONSE-----([\s\S]*?)-----END (?:NETWORKS LAB|ORG SIGNAL) RESPONSE-----/g;
   let m, k = 0;
   while ((m = re.exec(t))) {
     k++;
@@ -337,7 +343,7 @@ export function parseResponses(text, { file = null } = {}) {
       out.errors.push({ file: file ? `${file} (block ${k})` : `pasted block ${k}`, reason: 'the text block is incomplete or damaged' });
     }
   }
-  if (!k && trimmed) out.errors.push({ file, reason: 'no Org Signal response found' });
+  if (!k && trimmed) out.errors.push({ file, reason: 'no Networks Lab response found' });
   return out;
 }
 const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -345,9 +351,9 @@ const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Cheap check for detect(): does this text start like a response or survey file?
 export function sniffShared(head) {
   const h = String(head || '');
-  if (h.includes(ARMOR_BEGIN)) return 'response';
-  if (/"format"\s*:\s*"orgsignal-response"/.test(h)) return 'response';
-  if (/"format"\s*:\s*"orgsignal-survey"/.test(h)) return 'survey';
+  if (h.includes(ARMOR_BEGIN) || h.includes(EARLIER_ARMOR)) return 'response';
+  if (/"format"\s*:\s*"(?:networkslab|orgsignal)-response"/.test(h)) return 'response';
+  if (/"format"\s*:\s*"(?:networkslab|orgsignal)-survey"/.test(h)) return 'survey';
   return null;
 }
 

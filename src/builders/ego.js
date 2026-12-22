@@ -82,7 +82,7 @@ export const STEPS = [
 
 // ---- session ---------------------------------------------------------------
 
-export function newSession({ caseId = '', egoLabel = '', protocolName = 'Org Signal ego interview', now = Date.now() } = {}) {
+export function newSession({ caseId = '', egoLabel = '', protocolName = 'Networks Lab ego interview', now = Date.now() } = {}) {
   return {
     version: SESSION_VERSION,
     id: uuid(),
@@ -592,15 +592,16 @@ export function egoReading(density) {
 
 // ---- JSON save / resume ----------------------------------------------------
 
-export function sessionToJSON(s) { return JSON.stringify({ kind: 'orgsignal-ego-session', ...s }, null, 2); }
+export function sessionToJSON(s) { return JSON.stringify({ kind: 'networkslab-ego-session', ...s }, null, 2); }
 
 export function sessionFromJSON(text) {
   let o;
   try { o = typeof text === 'string' ? JSON.parse(text) : text; } catch { throw new Error('This file is not valid JSON.'); }
   if (!o || typeof o !== 'object') throw new Error('This file is not an ego session.');
-  if (o.kind && o.kind !== 'orgsignal-ego-session') throw new Error('This file is not an ego session.');
+  // 'orgsignal-ego-session': sessions saved before the 2026-12-21 rename
+  if (o.kind && !['networkslab-ego-session', 'orgsignal-ego-session'].includes(o.kind)) throw new Error('This file is not an ego session.');
   for (const k of ['generators', 'interpreters', 'alters']) if (!Array.isArray(o[k])) throw new Error(`Session file is missing "${k}".`);
-  if ((o.version ?? 1) > SESSION_VERSION) throw new Error('This session was saved by a newer version of Org Signal.');
+  if ((o.version ?? 1) > SESSION_VERSION) throw new Error('This session was saved by a newer version of Networks Lab.');
   const base = newSession();
   const s = { ...base, ...o };
   delete s.kind;
@@ -635,7 +636,7 @@ export const NC = {
   edgeFixed: ['edgeID', 'from', 'to', 'networkCanvasEgoUUID', 'networkCanvasUUID', 'networkCanvasSourceUUID', 'networkCanvasTargetUUID'],
 };
 
-export const APP_VERSION = 'org-signal-2';
+export const APP_VERSION = 'networks-lab-2';
 
 export function ncPrefix(s) {
   // NC sanitises caseId_sessionId for file names; we keep word chars and dashes.

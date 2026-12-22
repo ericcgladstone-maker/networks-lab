@@ -1,4 +1,4 @@
-// About Org Signal, in Learn: what it is for, how the numbers are checked,
+// About Networks Lab, in Learn: what it is for, how the numbers are checked,
 // what happens to the data, and the known limitations. README.md ("Your
 // data", "How the numbers are checked", "Known limitations") states the same
 // facts in its own wording; when a fact changes, change both.
@@ -7,7 +7,7 @@ import { html } from '../../../../vendor/preact.js';
 import { store } from '../../store.js';
 import { showLearnPart } from '../learn.js';
 
-const REPO = 'https://github.com/ericcgladstone-maker/org-signal';
+const REPO = 'https://github.com/ericcgladstone-maker/networks-lab';
 
 // Opens Learn at the About section (from the Data start page). Learn loads
 // on demand, so this waits (up to 3 s) for the section to exist.
@@ -44,7 +44,7 @@ const LIMITS = [
   ]],
   ['Data and ethics', [
     'The included Enron subset contains workplace communication records from identifiable people. The dataset is provided for methodological use, and the included version excludes message text and subjects. Published forensic work has also raised questions about the authenticity of some records in the larger Enron corpus.',
-    'Several classic datasets distributed through UCINET and Pajek collections carry no explicit license statement in their source collections. Org Signal includes them with citations to the published studies from which they derive.',
+    'Several classic datasets distributed through UCINET and Pajek collections carry no explicit license statement in their source collections. Networks Lab includes them with citations to the published studies from which they derive.',
   ]],
   ['Practical limits', [
     'PST, OST, and MSG files can be identified but are not currently parsed directly in the browser. Mbox provides the supported path for Outlook mail archives.',
@@ -55,9 +55,9 @@ const LIMITS = [
 
 export function About() {
   return html`<section class="section learn__part learn-about" id="learn-about" aria-labelledby="learn-about-h">
-    <h2 id="learn-about-h" tabindex="-1">About Org Signal and its limits</h2>
-    <p class="prose">Org Signal is a browser-based environment for teaching and conducting social network analysis. It supports directly constructed networks, ego networks, surveys, synthetic systems with known structure, published datasets, and empirical records. The same analysis engine is used across these sources, allowing measures and construction choices to be examined first in transparent settings and then applied to more complex data.</p>
-    <p class="prose">I built Org Signal as part of my work on network measurement and computational research systems.</p>
+    <h2 id="learn-about-h" tabindex="-1">About Networks Lab and its limits</h2>
+    <p class="prose">Networks Lab is a browser-based environment for teaching and conducting social network analysis. It supports directly constructed networks, ego networks, surveys, synthetic systems with known structure, published datasets, and empirical records. The same analysis engine is used across these sources, allowing measures and construction choices to be examined first in transparent settings and then applied to more complex data.</p>
+    <p class="prose">I built Networks Lab as part of my work on network measurement and computational research systems.</p>
 
     <h3 class="dv-h3">Your data</h3>
     <ul class="prose learn-about__list">
@@ -83,9 +83,9 @@ export function About() {
     <h3 class="dv-h3">Source, citation, and issue reporting</h3>
     <ul class="prose learn-about__list">
       <li>Problems and undocumented limitations can be reported through the project’s <a class="linkish" href=${REPO + '/issues'} target="_blank" rel="noopener">GitHub issue tracker</a>. A useful report identifies the type of data loaded, the expected behavior, the observed behavior, and the browser, without including the underlying data.</li>
-      <li>Citation: Gladstone, E. (2026). <em>Org Signal: Browser-based network analysis for teaching and research</em> (Version 2.0) [Software].</li>
+      <li>Citation: Gladstone, E. (2026). <em>Networks Lab: Browser-based network analysis for teaching and research</em> (Version 2.0) [Software].</li>
       <li>The source code, documentation, accuracy report, supported formats, classic datasets, and Networks 101 materials are available in the <a class="linkish" href=${REPO + '#readme'} target="_blank" rel="noopener">project repository</a>.</li>
-      <li>An interactive walkthrough of the analyses in this tool, from a drawn network to a claim that can be defended, is available as a talk: <a class="linkish" href="https://orgsignalwalkthrough.eric-c-gladstone.workers.dev" target="_blank" rel="noopener">Analyzing Social Network Data</a>.</li>
+      <li>An interactive walkthrough of the analyses in this tool, from a drawn network to a claim that can be defended, is available as a talk: <a class="linkish" href="https://networkslabwalkthrough.eric-c-gladstone.workers.dev" target="_blank" rel="noopener">Analyzing Social Network Data</a>.</li>
     </ul>
   </section>`;
 }

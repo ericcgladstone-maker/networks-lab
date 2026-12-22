@@ -12,7 +12,7 @@ import { useStore, store } from '../../store.js';
 import { Matrix } from '../roster/Matrix.js';
 import { PeopleEditor } from '../roster/People.js';
 
-const KEY = 'orgsignal.build.perceived';
+const KEY = 'networkslab.build.perceived';
 const STEPS = [
   { id: 'people', label: 'People' },
   { id: 'informants', label: 'Informants' },

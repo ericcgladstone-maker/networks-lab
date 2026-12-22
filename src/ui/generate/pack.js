@@ -64,7 +64,7 @@ const iso = t => (Number.isFinite(t) ? new Date(t).toISOString().slice(0, 10) : 
 export function readmeText({ spec = {}, groundTruth: gt = {}, files = [], description = {}, gtName = 'ground-truth.json' } = {}) {
   const groups = gt.communities?.names || [];
   const lines = [
-    'Synthetic export from Org Signal',
+    'Synthetic export from Networks Lab',
     '================================',
     '',
     'Everything in these files is generated: the people, names, messages and',
@@ -82,7 +82,7 @@ export function readmeText({ spec = {}, groundTruth: gt = {}, files = [], descri
     '-----',
     ...files.map(f => `  ${f}`),
     '',
-    'Open them in Org Signal: Data, Import, then choose the file as downloaded',
+    'Open them in Networks Lab: Data, Import, then choose the file as downloaded',
     '(do not unzip it first). Other tools that read this platform\'s export',
     'read them the same way.',
     '',

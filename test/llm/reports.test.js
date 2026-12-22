@@ -66,7 +66,7 @@ test('methods appendix: full analysis with every component', () => {
     nullModel: { stats: ['transitivity'], reps: 500, seed: 7 }, resampling: { metric: 'betweenness', reps: 200, top: 5, seed: 3, scheme: 'events resampled with replacement' },
     time: { window: 'month', start: Date.UTC(2026, 0, 1), end: Date.UTC(2026, 5, 30), metrics: ['density'] },
     content: { affect: { by: 'group' }, keywords: { by: 'context', k: 10 }, topics: { k: 8, seed: 1 } },
-    software: { name: 'Org Signal', version: '2.0.0-dev' },
+    software: { name: 'Networks Lab', version: '2.0.0-dev' },
   });
   for (const h of ['Data sources', 'Network construction', 'Measures', 'Community detection', 'Group comparison', 'Statistical comparison and robustness', 'Change over time', 'Content analysis', 'Limitations', 'References']) {
     assert.match(md, new RegExp(`^## ${h}$`, 'm'), h);

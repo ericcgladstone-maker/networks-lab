@@ -120,7 +120,7 @@ function Header() {
   return html`<header class="app-header" data-scrolled=${String(scrolled || open)}>
     <div class="app-header__inner">
       <a class="brand" href="#data" onClick=${e => go(e, 'data')}>
-        <span class="brand__name">Org Signal</span>
+        <span class="brand__name">Networks Lab</span>
         <span class="brand__desc">Social network analysis in the browser</span>
       </a>
       <div class="app-header__end">
@@ -300,11 +300,11 @@ function App() {
     <div id="announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>`;
 }
 
-// Per-view document title (A16): "Network · Synthetic workplace · Org Signal".
+// Per-view document title (A16): "Network · Synthetic workplace · Networks Lab".
 function syncTitle(s) {
   const v = VIEWS.find(x => x.id === s.view)?.label || 'Data';
   const ds = s.dataset ? shortName(s.dataset.meta?.name, 40) : null;
-  const t = [v, ds, 'Org Signal'].filter(Boolean).join(' \u00b7 ');
+  const t = [v, ds, 'Networks Lab'].filter(Boolean).join(' \u00b7 ');
   if (document.title !== t) document.title = t;
   // Lets CSS size the sticky header (the loaded chip takes a row on phones).
   document.documentElement.dataset.loaded = String(!!s.dataset);
@@ -313,7 +313,7 @@ function syncTitle(s) {
 // Leaving or reloading with data loaded loses it: nothing is stored (decision 7).
 // The wording is the Data view's (LEAVE_WARNING), loaded lazily so the view
 // is not pulled into startup; most browsers show their own text anyway.
-let leaveWarning = 'Leave Org Signal? The loaded data is not stored anywhere, so leaving or reloading erases it.';
+let leaveWarning = 'Leave Networks Lab? The loaded data is not stored anywhere, so leaving or reloading erases it.';
 import('./views/data.js').then(m => { if (m.LEAVE_WARNING) leaveWarning = m.LEAVE_WARNING; }, () => {});
 function warnBeforeLeaving(e) {
   if (!store.get().dataset) return;

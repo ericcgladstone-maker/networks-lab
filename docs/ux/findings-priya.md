@@ -14,7 +14,7 @@ I could not write `SCRATCH/ux/findings-priya.md`: the harness blocked writing a 
 
 ---
 
-# Org Signal v2 usability test: "Priya" (sociology methods instructor)
+# Networks Lab v2 usability test: "Priya" (sociology methods instructor)
 
 Tested 2026-10-02 against `app/` at http://localhost:8823/. Headless Chrome for Testing 153, 1440x900, puppeteer using visible controls only: clicks, drags, typing, keys the UI documents, file choosers. No app functions, app state, `?mock` or `?demo` were used. I read the source only afterwards, to tie findings to components.
 

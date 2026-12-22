@@ -11,7 +11,7 @@ I would leave terse operational copy alone when it is doing interface work: Impo
 
 App shell
 Masthead
-Org Signal
+Networks Lab
 Social network analysis in the browser
 Navigation descriptions
 Data
@@ -53,7 +53,7 @@ Small network. Individual ties have substantial leverage on many measures. Compa
 
 Data
 Data
-Import and review empirical data, open a saved project, or begin with a network constructed in Org Signal. The import review records what each source contains, the ties its records can support, and the limits of the resulting network.
+Import and review empirical data, open a saved project, or begin with a network constructed in Networks Lab. The import review records what each source contains, the ties its records can support, and the limits of the resulting network.
 Build a network
 Draw people and ties, conduct an ego-network interview or roster survey, collect perceived networks, or paste a tie list.
 Open Build
@@ -96,7 +96,7 @@ Paste a list of ties
 Enter or paste one tie per line. The preview shows how each line is parsed and flags lines that remain unparsed.
 Generate
 Generate
-Generate a synthetic social system with known structure and observe it through a selected communication medium. The resulting records can be analyzed directly in Org Signal or downloaded in the platform’s native export format.
+Generate a synthetic social system with known structure and observe it through a selected communication medium. The resulting records can be analyzed directly in Networks Lab or downloaded in the platform’s native export format.
 The settings specify the social context, communication medium, structural scenario, population size, observation period, message content, and portion of the system visible in the resulting export.
 Generated world
 [Dynamic description of the selected world.]
@@ -137,7 +137,7 @@ In this network. [Dynamic top-ranked people and values.]
 Caution. Each measure describes a particular form of network position. A high rank on one measure should be interpreted in terms of that measure rather than as general importance.
 This replaces the current “Calling the person at the top the most important...” formulation with the same substantive point stated affirmatively.
 Rank stability
-Definition. Org Signal repeatedly resamples the observed events, rebuilds the network using the same construction settings, and recalculates the ranking. The resulting intervals show how much a person’s rank changes under this form of sampling variation.
+Definition. Networks Lab repeatedly resamples the observed events, rebuilds the network using the same construction settings, and recalculates the ranking. The resulting intervals show how much a person’s rank changes under this form of sampling variation.
 Scale. Narrow intervals indicate that the ordering is stable across resamples. Wider intervals indicate that several rank positions are consistent with the observed events.
 In this network. [Dynamic result for the selected ranking.]
 Caution. These intervals address variation in the observed events. Missing actors, unobserved ties, measurement error in the source, and structural change during the observation period remain outside the resampling procedure.
@@ -189,10 +189,10 @@ This view records how the current network was constructed and analyzed, and expo
 Network files
 Export the network as currently constructed, including node attributes, computed measures, communities, and tie-level evidence for each construction rule. Contact details are omitted by default.
 Figures and summary
-Export a network figure or a summary report containing the data description, whole-network measures, analyses already run in Org Signal, and the methods appendix.
+Export a network figure or a summary report containing the data description, whole-network measures, analyses already run in Networks Lab, and the methods appendix.
 The summary is generated deterministically from computed results and can be saved as HTML or printed to PDF.
 Project file
-Save the current project to preserve the data, construction settings, and analysis state for later work in Org Signal.
+Save the current project to preserve the data, construction settings, and analysis state for later work in Networks Lab.
 Methods appendix
 The methods appendix is generated from the sources, construction settings, measures, and analyses used for the current network. Analyses appear after they have been run in the relevant view.
 The exported text provides a reproducible record of the analytical sequence and can be edited for a paper or report.
@@ -201,7 +201,7 @@ Ask
 Ask
 Ask uses a user-supplied Anthropic, OpenAI, or Gemini API key to query the loaded network, draft reports, and code message content. Numerical claims are checked against results returned by the analysis engine. The provider receives the information required for the requested operation, as described below.
 Language-model functions
-An API key enables three language-model functions. Network calculations continue to come from the Org Signal analysis engine.
+An API key enables three language-model functions. Network calculations continue to come from the Networks Lab analysis engine.
 Analyst
 Ask questions about the loaded network in ordinary language. The model can request computed results from the analysis engine and must cite numerical claims to those results. Unsupported numerical claims are flagged.
 Reports
@@ -221,13 +221,13 @@ Keep Replace names with codes before sending and its detailed explanation. That 
 The current Ask implementation already separates Analyst, Reports, and Content coding, checks numerical claims against computed results, exposes what information leaves the browser, and supports pseudonymization before transmission.
 Learn
 Learn
-Definitions, interpretation, worked examples, and limitations for the measures used throughout Org Signal.
+Definitions, interpretation, worked examples, and limitations for the measures used throughout Networks Lab.
 Find it in the app
 Common network-analysis questions, with links to the views and measures used to address them.
 Worked examples
 Small networks with known structure that can be opened in Build, modified, and analyzed.
 Classic datasets
-Published networks with source citations, substantive context, and reference results that can be reproduced in Org Signal.
+Published networks with source citations, substantive context, and reference results that can be reproduced in Networks Lab.
 Concepts
 Definitions, formulas, interpretation, and reliability notes for the measures used throughout the analysis.
 For each concept, I would use:
@@ -255,9 +255,9 @@ Surveys
 Network construction from roster-based or respondent-reported ties.
 Time and content
 Temporal change, message content, and diffusion.
-About Org Signal and its limits
-Org Signal is a browser-based environment for teaching and conducting social network analysis. It supports directly constructed networks, ego networks, surveys, synthetic systems with known structure, published datasets, and empirical records. The same analysis engine is used across these sources, allowing measures and construction choices to be examined first in transparent settings and then applied to more complex data.
-I built Org Signal as part of my work on network measurement and computational research systems.
+About Networks Lab and its limits
+Networks Lab is a browser-based environment for teaching and conducting social network analysis. It supports directly constructed networks, ego networks, surveys, synthetic systems with known structure, published datasets, and empirical records. The same analysis engine is used across these sources, allowing measures and construction choices to be examined first in transparent settings and then applied to more complex data.
+I built Networks Lab as part of my work on network measurement and computational research systems.
 Your data
 Files are read and analyzed locally in the browser.
 Ask sends information to a model provider only when a user supplies an API key and runs a language-model function. The Ask panel lists the information sent for each operation and supports replacement of names with codes before transmission.
@@ -283,7 +283,7 @@ Recovery varies across generated contexts and media. Workplace and online-commun
 Generated people, messages, and organizational records are fictional. Their structure is generated to support known-ground-truth analysis and recovery tests.
 Data and ethics
 The included Enron subset contains workplace communication records from identifiable people. The dataset is provided for methodological use, and the included version excludes message text and subjects. Published forensic work has also raised questions about the authenticity of some records in the larger Enron corpus.
-Several classic datasets distributed through UCINET and Pajek collections carry no explicit license statement in their source collections. Org Signal includes them with citations to the published studies from which they derive.
+Several classic datasets distributed through UCINET and Pajek collections carry no explicit license statement in their source collections. Networks Lab includes them with citations to the published studies from which they derive.
 Practical limits
 PST, OST, and MSG files can be identified but are not currently parsed directly in the browser. Mbox provides the supported path for Outlook mail archives.
 Very large exports are constrained by available browser memory. Imports run in the background and can be cancelled.
@@ -291,7 +291,7 @@ Loaded projects have no server backup. Build drafts are retained in local browse
 Source, citation, and issue reporting
 Problems and undocumented limitations can be reported through the project’s GitHub issue tracker. A useful report identifies the type of data loaded, the expected behavior, the observed behavior, and the browser, without including the underlying data.
 Citation
-Gladstone, E. (2026). Org Signal: Browser-based network analysis for teaching and research (Version 2.0) [Software].
+Gladstone, E. (2026). Networks Lab: Browser-based network analysis for teaching and research (Version 2.0) [Software].
 The source code, documentation, accuracy report, supported formats, classic datasets, and Networks 101 materials are available in the project repository.
 
 

@@ -11,7 +11,7 @@ function Mount({ title, intro, load }) {
   useEffect(() => {
     let live = true;
     load().then(C => { if (live) setState({ C, error: C ? null : new Error('missing export') }); },
-      error => { console.info('[org-signal] view not loaded:', error.message); if (live) setState({ C: null, error }); });
+      error => { console.info('[networks-lab] view not loaded:', error.message); if (live) setState({ C: null, error }); });
     return () => { live = false; };
   }, []);
   if (state.error) {
@@ -33,6 +33,6 @@ export function BuildMount() {
 }
 
 export function GenerateMount() {
-  return html`<${Mount} title="Generate" intro="Generate a synthetic social system with known structure and observe it through a selected communication medium. The resulting records can be analyzed directly in Org Signal or downloaded in the platform’s native export format."
+  return html`<${Mount} title="Generate" intro="Generate a synthetic social system with known structure and observe it through a selected communication medium. The resulting records can be analyzed directly in Networks Lab or downloaded in the platform’s native export format."
     load=${() => import('../generate/index.js').then(m => m.GenerateView || m.default)} />`;
 }

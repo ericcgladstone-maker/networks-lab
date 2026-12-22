@@ -4,7 +4,7 @@ import { html, useMemo, useState } from '../../../../vendor/preact.js';
 import { parseTies, toDataset } from '../../../builders/paste.js';
 import { HandOffBar, storage } from '../shared.js';
 
-const KEY = 'orgsignal.build.paste.text';
+const KEY = 'networkslab.build.paste.text';
 // Kept out of the template: htm would read "<-" as the start of a tag.
 const HELP = 'Separate two names with " - " (undirected), " -> " or " <- " (directed), " <-> " (both ways), a comma or a tab. Add a number at the end for a weight. Put names that contain commas in double quotes.';
 const EXAMPLE = `# One tie per line. Lines starting with # are notes.

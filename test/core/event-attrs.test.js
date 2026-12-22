@@ -83,7 +83,7 @@ test('merge keeps each event its fields, also with datasets that have none', () 
 
 test('import worker carries tie fields from the shared-survey importer', async () => {
   const S = await import('../../src/builders/share.js');
-  const def = S.validateSurvey({ format: 'orgsignal-survey', version: 1, id: 's1', kind: 'roster', title: 'T', intro: '', createdAt: '2026-01-01T00:00:00Z',
+  const def = S.validateSurvey({ format: 'networkslab-survey', version: 1, id: 's1', kind: 'roster', title: 'T', intro: '', createdAt: '2026-01-01T00:00:00Z',
     people: [{ id: 'a', label: 'Ann' }, { id: 'b', label: 'Bo' }], combine: 'respondent',
     relations: [{ id: 'r', name: 'Advice', question: 'Who?', scale: 'binary', max: 5, fields: [{ key: 'strength', label: 'Strength', type: 'scale', max: 5 }] }] });
   const r = S.makeResponse(def, { personId: 'a', label: 'Ann' }, { r: { b: { value: 1, fields: { strength: 3 } } } });

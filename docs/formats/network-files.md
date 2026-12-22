@@ -75,7 +75,7 @@ XML root localName `graphml`, namespace `http://graphml.graphdrawing.org/xmlns` 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <gexf xmlns="http://gexf.net/1.3" xmlns:viz="http://gexf.net/1.3/viz" version="1.3">
-  <meta lastmodifieddate="2026-10-02"><creator>Org Signal</creator></meta>
+  <meta lastmodifieddate="2026-10-02"><creator>Networks Lab</creator></meta>
   <graph mode="static" defaultedgetype="directed">
     <attributes class="node">
       <attribute id="team" title="team" type="string"/>

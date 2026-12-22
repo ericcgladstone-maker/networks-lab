@@ -1,4 +1,4 @@
-// Org Signal internal data model.
+// Networks Lab internal data model.
 //
 // Every source (importers, hand builders, the synthetic generator) writes a
 // Dataset through DatasetBuilder. Every analysis reads a Dataset. Nothing else

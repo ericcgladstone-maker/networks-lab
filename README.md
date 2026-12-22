@@ -1,16 +1,16 @@
-# Org Signal
+# Networks Lab
 
-**Open it: <https://orgsignal.graystoneindustries.co>**. It runs in the browser, with nothing to install and no account.
+**Open it: <https://networkslab.graystoneindustries.co>**. It runs in the browser, with nothing to install and no account.
 
-Org Signal is a browser-based tool for teaching network analysis that is also built to support research-grade work.
+Networks Lab is a browser-based tool for teaching network analysis that is also built to support research-grade work.
 
 Students can begin with networks they make themselves: drawing one by hand, interviewing themselves about their own ego network, or surveying a class through a shared link. From there, they can work with synthetic organizations and online communities where the underlying structure is known in advance. That matters pedagogically because there is something to recover. Students can see whether a measure actually finds the pattern planted in the data rather than simply learning how to interpret whatever number appears on the screen.
 
 The same tool can then be used with empirical data, including exports from Slack, email, calendars, messaging and social platforms, standard network files, and survey data.
 
-Org Signal explains measures where they appear: what they mean, whether they make sense for the data currently loaded, and how much of an observed result might be explained by chance or resampling. Tie construction is treated as a choice rather than a given. Users can change how ties are defined and trace any tie back to the events that produced it. The point is to make visible something network analysis often hides: a network is constructed from observations and decisions. It is not simply sitting in the data waiting to be found.
+Networks Lab explains measures where they appear: what they mean, whether they make sense for the data currently loaded, and how much of an observed result might be explained by chance or resampling. Tie construction is treated as a choice rather than a given. Users can change how ties are defined and trace any tie back to the events that produced it. The point is to make visible something network analysis often hides: a network is constructed from observations and decisions. It is not simply sitting in the data waiting to be found.
 
-Built by [Eric Gladstone](https://graystoneindustries.co). A narrated walkthrough of the analyses, from a drawn network to a claim that can be defended, is the talk [Analyzing Social Network Data](https://orgsignalwalkthrough.eric-c-gladstone.workers.dev).
+Built by [Eric Gladstone](https://graystoneindustries.co). A narrated walkthrough of the analyses, from a drawn network to a claim that can be defended, is the talk [Analyzing Social Network Data](https://networkslabwalkthrough.eric-c-gladstone.workers.dev).
 
 ## Start here
 
@@ -92,7 +92,7 @@ Built by [Eric Gladstone](https://graystoneindustries.co). A narrated walkthroug
   Ask shows the full list before you use it. The key is kept only for the session unless you ask the browser to remember it; a remembered key is stored unencrypted in this browser's local storage.
 - Work in Build is saved in this browser's storage only. Clearing site data, or switching browser or device, loses it. Download a project file or the network to keep it.
 - Exports leave out contact details (email addresses, handles, platform ids) by default.
-- Org Signal describes network structure and reported ties. It does not evaluate individuals.
+- Networks Lab describes network structure and reported ties. It does not evaluate individuals.
 
 ## How the numbers are checked
 
@@ -147,7 +147,7 @@ This is a new tool. These are the limits we know of. Please report others (see b
 
 ## Reporting problems
 
-Open an issue at <https://github.com/ericcgladstone-maker/org-signal/issues>, or write through [graystoneindustries.co](https://graystoneindustries.co). It helps to include:
+Open an issue at <https://github.com/ericcgladstone-maker/networks-lab/issues>, or write through [graystoneindustries.co](https://graystoneindustries.co). It helps to include:
 - what you loaded (the kind of data, not the data itself)
 - what you expected
 - what you saw
@@ -155,7 +155,7 @@ Open an issue at <https://github.com/ericcgladstone-maker/org-signal/issues>, or
 
 ## Citing
 
-> Gladstone, E. (2026). *Org Signal: Browser-based network analysis for teaching and research* (Version 2.0) [Software]. https://github.com/ericcgladstone-maker/org-signal
+> Gladstone, E. (2026). *Networks Lab: Browser-based network analysis for teaching and research* (Version 2.0) [Software]. https://github.com/ericcgladstone-maker/networks-lab
 
 The methods appendix (**Methods & Export**) records the settings and analyses behind a result, for a paper's methods section.
 
@@ -168,13 +168,13 @@ node tools/serve.mjs . 8787   # serves with the production security headers; ope
 There's no build step. Third-party libraries are vendored in `vendor/` (see `vendor/VERSIONS.txt` and `vendor/licenses/`).
 
 ```bash
-ORG_SIGNAL_SKIP_PERF=1 node --test 'test/**/*.test.js'   # unit, integration and dataset tests
+NETWORKS_LAB_SKIP_PERF=1 node --test 'test/**/*.test.js'   # unit, integration and dataset tests
 node --test 'test/accuracy/*.test.js'                     # accuracy regressions
 QA_URL=http://localhost:8787 node test/ui-core/qa.mjs     # browser QA (needs Chromium and puppeteer-core)
 node test/ui-build/qa.mjs --port=8787
 node tools/accuracy/campaign.mjs                          # the full accuracy campaign (needs python3 with networkx)
 node test/cross-browser/smoke.mjs --browser webkit --url http://localhost:8787   # WebKit/Firefox/Chromium smoke test (needs playwright-core)
-ORG_SIGNAL_KEYS_ENV=/path/.env node test/live/ask-live.mjs <out-dir>             # live Ask test (needs provider keys; costs a few cents)
+NETWORKS_LAB_KEYS_ENV=/path/.env node test/live/ask-live.mjs <out-dir>             # live Ask test (needs provider keys; costs a few cents)
 ```
 
 The browser scripts default to tool paths on the author's machine. Elsewhere, set `PUPPETEER` (path to puppeteer-core), `CHROME` (a Chrome binary), `PLAYWRIGHT_CORE` (cross-browser test) and `QA_OUT` (screenshot folder); `test/ui-build/qa.mjs` looks for Chrome for Testing in Playwright's cache only.

@@ -62,7 +62,7 @@ export function contextLine(ctx) {
   const parts = [`The user is asking from the ${ctx.view} view`];
   if (ctx.note) parts.push(ctx.note);
   if (ctx.label) parts.push(`about ${ctx.kind ? `${ctx.kind} ` : ''}${ctx.label}`);
-  return `(Context from Org Signal: ${parts.join(', ')}. Use tools for any numbers.)`;
+  return `(Context from Networks Lab: ${parts.join(', ')}. Use tools for any numbers.)`;
 }
 
 export async function ask(question, { provider, ds, context = null } = {}) {

@@ -69,7 +69,7 @@ test('damaged or newer links fail with a clear reason', () => {
   assert.throws(() => S.decodeSurvey(v.slice(0, v.length / 2)), /damaged or incomplete/);
   assert.throws(() => S.decodeSurvey('9.' + v.slice(2)), /newer version/);
   assert.throws(() => S.decodeSurvey('garbage'), /incomplete/);
-  assert.throws(() => S.parseSurveyFile('{"format":"x"}'), /not an Org Signal survey/);
+  assert.throws(() => S.parseSurveyFile('{"format":"x"}'), /not a Networks Lab survey/);
 });
 
 // ---- responses ------------------------------------------------------------------
@@ -78,7 +78,7 @@ test('response file: cleaned answers, checksum, text block survives email quotin
   const def = S.surveyFromRoster(roster());
   assert.throws(() => S.makeResponse(def, { personId: null, label: 'X' }, {}), /own name/);
   const r = respond(def, 0, { p1: { value: 1, fields: { tie_type: ['Advice', 'Bogus'], strength: '7' } }, p0: { value: 1 }, zz: { value: 1 } }, { p2: { value: 9 } });
-  assert.equal(r.format, 'orgsignal-response');
+  assert.equal(r.format, 'networkslab-response');
   assert.equal(r.survey.id, 's-team');
   assert.match(r.checksum, /^crc32:[0-9a-f]{8}$/);
   assert.deepEqual(r.answers.rA, { p1: { value: 1, fields: { tie_type: ['Advice'] } } }); // self, unknown id, invalid strength dropped

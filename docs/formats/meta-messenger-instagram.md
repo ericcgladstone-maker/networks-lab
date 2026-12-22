@@ -126,7 +126,7 @@ camelCase, **participants are plain strings**, text in `text`:
 
 ---
 
-## 4. Mapping to the Org Signal model
+## 4. Mapping to the Networks Lab model
 
 | Internal | Standard (snake_case) | E2EE (camelCase) |
 |---|---|---|

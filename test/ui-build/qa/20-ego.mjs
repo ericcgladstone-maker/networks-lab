@@ -92,7 +92,7 @@ export async function run({ page, open, shot, assert, step }) {
   step('Network Canvas export names the respondent and the settings');
   const nc = await page.evaluate(async () => {
     const E = await import('/src/builders/ego.js');
-    const s = E.sessionFromJSON(localStorage.getItem('orgsignal.build.ego.session'));
+    const s = E.sessionFromJSON(localStorage.getItem('networkslab.build.ego.session'));
     const files = E.toNetworkCanvasCSV(s);
     return { ego: files[0].text.split('\n')[0], alt: files[1].text.split('\n')[0] };
   });
