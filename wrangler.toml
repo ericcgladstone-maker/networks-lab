@@ -6,6 +6,7 @@ compatibility_date = "2026-10-02"
 
 # Own domain (graystoneindustries.co is on this account). The workers.dev
 # address keeps working too.
+workers_dev = true
 routes = [{ pattern = "networkslab.graystoneindustries.co", custom_domain = true }]
 
 [assets]
